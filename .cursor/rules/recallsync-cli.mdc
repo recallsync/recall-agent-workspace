@@ -1,0 +1,38 @@
+---
+description: Use the RecallSync CLI for all CRM actions; API key is a prerequisite.
+alwaysApply: true
+---
+
+# RecallSync CLI is the only CRM interface
+
+This repo is a **business workspace**. Do not call Recall REST/MCP yourself, open `recallsync-app`, or invent HTTP clients. For every RecallSync action (list, get, create, update, delete, publish, test agents, etc.) use the globally installed `recallsync` CLI.
+
+## Prerequisite: API key
+
+1. Read `.env` in this repo (never commit it, never echo the key in chat).
+2. Use `RECALL_API_KEY` (or `RECALLSYNC_API_KEY` if that is what `.env` has).
+3. **If the key is missing or empty: stop.** Say the key is required and do not guess, do not hit production, do not skip auth.
+4. Pass it on every command:
+
+```bash
+recallsync --api-key "$RECALL_API_KEY" <command> --json
+```
+
+Do not rely on a shell-exported `RECALL_API_KEY` unless the user already set it. Prefer the explicit `--api-key` flag from this workspace `.env`.
+
+## Before create/update (or any mutating command)
+
+1. Run `recallsync <command> --help` (and parent `--help` if needed) so required flags/body fields are known.
+2. If anything required is missing (ids, `--file` payload, name, `primaryAgentId`, channel, provider, etc.): **stop and flag it**. List what is missing and what the user/platform must provide. Do not send a partial body and hope.
+3. Confirm you are acting on **this** business (the key in `.env`). Do not switch hosts/keys unless the user says so.
+
+## After a CLI call
+
+- Prefer `--json` so you can read ids and errors.
+- On failure, surface the CLI error. Do not retry by bypassing the CLI.
+- Persist returned ids into the matching YAML in `agents/` when we start syncing agents.
+
+## Before `agent channel test`
+
+- Confirm LLM key is connected (**Settings → Integrations**) — ask the human; do not assume.
+- Use `TEST_LEAD_ID` from `.env` with `--lead-id`. If missing, `lead get` / ask to create Test Lead (`testlead@gmail.com`) and update `.env`.

@@ -1,0 +1,9 @@
+{
+  "primaryAgentId": "b73f85f7-174e-44e1-9ad5-9b0e5f15e9bf",
+  "name": "Web Receptionist",
+  "channel": "LIVE_CHAT",
+  "provider": "RECALLSYNC",
+  "description": "Website live chat receptionist for inbound plumbing enquiries (demo).",
+  "baseAgentType": "STANDARD",
+  "isActive": false
+}

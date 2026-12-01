@@ -1,0 +1,12 @@
+id: f1a67ae5-4004-41e9-ad99-a7b1e5bfe7ac
+slug: web-receptionist
+name: Web Receptionist
+primaryAgentId: b73f85f7-174e-44e1-9ad5-9b0e5f15e9bf
+channel: LIVE_CHAT
+provider: RECALLSYNC
+baseAgentType: STANDARD
+type: INTEGRATED
+agentMode: AUTO
+isActive: false
+description: Website live chat receptionist for inbound plumbing enquiries (demo).
+promptFile: prompt.md

@@ -1,0 +1,27 @@
+id: f0942f15-6678-41a2-93fd-e952d2cf90bc
+slug: flowline-plumbing-co
+name: Flowline Plumbing Co. — Sales & Job Pipeline
+businessId: 59a0f4f5-44e1-42f4-9639-2c836c499877
+
+# Main path (order 0–16), then outcome stages (17–19)
+stages:
+  - { order: 0, name: New Lead, id: 200c3791-22cc-458e-9de4-73616a3931fc }
+  - { order: 1, name: Contacting, id: 4f4b89a0-e56a-40b7-9432-d678fea7a6dd }
+  - { order: 2, name: Qualified, id: 75756674-4050-439b-b380-d92533b50bf3 }
+  - { order: 3, name: Site Visit Scheduled, id: 9cc39af5-1074-4270-ba26-a92d054c9912 }
+  - { order: 4, name: Estimate in Preparation, id: fcae50d5-df7a-42bd-8f01-647dd27f54e4 }
+  - { order: 5, name: Estimate Sent, id: 311aedd1-af39-4d77-9210-99fca6209ae5 }
+  - { order: 6, name: Estimate Approved, id: 87ab4204-a83f-4a70-a1d0-d356b34719a9 }
+  - { order: 7, name: Contract Sent, id: d28ddbf1-f113-4a2f-9cc2-3d15119035a8 }
+  - { order: 8, name: Contract Signed, id: dff875e4-a2de-47e0-86e6-a33cf1dd9515 }
+  - { order: 9, name: Deposit Pending, id: caf398a6-5397-4022-9834-22f4629f082b }
+  - { order: 10, name: Deposit Paid, id: 90fc64cc-a1cd-4118-b48a-a787079544f0 }
+  - { order: 11, name: Job Scheduled, id: dfabadc1-ecbe-4773-9dc8-dd50cc48f33b }
+  - { order: 12, name: Job In Progress, id: cd47ce82-8433-4785-bf8d-470e57514337 }
+  - { order: 13, name: Job Completed, id: 4d611d12-2ec0-4796-98eb-7cce5a61c1b5 }
+  - { order: 14, name: Invoice Sent, id: f9459207-fe6a-4388-a131-968d63ddd095 }
+  - { order: 15, name: Payment Pending, id: 25d358b7-c01b-49ee-a293-dc9baeafcfe4 }
+  - { order: 16, name: Paid – Closed Won, id: 554666e3-e404-4d64-9b22-eb01ccb5c2c0 }
+  - { order: 17, name: Lost, id: e54c8632-9ad3-4d58-bdac-ceda66bbc7f0, outcome: true }
+  - { order: 18, name: Unqualified, id: 05287f2f-7aa8-4e67-8b5f-08c72fc00fc9, outcome: true }
+  - { order: 19, name: Cancelled, id: e9789910-2b10-45fe-8ab9-e1e4ae5f8d54, outcome: true }

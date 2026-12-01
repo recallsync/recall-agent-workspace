@@ -1,0 +1,43 @@
+# Agent operating contract
+
+This repository is the **business workspace** for one RecallSync tenant. Product code lives in `recallsync-app`. Here we keep prompts, flows, skills, transcripts, and instructions — and we drive the CRM with the CLI.
+
+## Non-negotiable: CLI + API key
+
+- **Prerequisite:** a business API key in `.env` (`RECALL_API_KEY`). No key → do nothing Recall-related.
+- **Every** RecallSync read/write goes through the global `recallsync` CLI with `--api-key` from that file.
+- Before create/update, check `--help`. If a required field, id, or payload is missing, **flag it and stop** — do not invent values or call APIs another way.
+
+See `.cursor/rules/recallsync-cli.mdc` for the full rule.
+
+## CLI how-to (read before CRM changes)
+
+Use **`documentation/`** for step-by-step CLI workflows and object semantics (e.g. [pipelines and stages](./documentation/pipelines-and-stages.md)). Run `--help` on the command if the doc and CLI disagree; then flag a gap to the human.
+
+## Before testing agents
+
+1. **LLM key** — **Settings → Integrations** (this business: configured).
+2. **Designated test lead** — one lead flagged as business test lead in the dashboard (`GET /api/rest/test-lead` must not return `null`). `TEST_LEAD_ID` in `.env` documents which lead we use; CLI test does not accept `leadId` on the API.
+
+Details: `agents/README.MD`.
+
+## Layout (v1)
+
+```
+agents/primary-agents/<primary-slug>/
+  primary.yaml
+  channel-agents/<channel-slug>/
+    channel.yaml
+    prompt.md
+    tools.yaml          # when tools exist
+
+crm/<pipeline-slug>/
+  pipeline.yaml         # pipeline + stage ids
+```
+
+Folder names are kebab-case. Display names live in YAML.
+
+## Positioning
+
+Sell: recover and convert website leads already paid for.
+Do not sell: CRM replacement.

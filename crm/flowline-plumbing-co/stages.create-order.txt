@@ -1,0 +1,20 @@
+New Lead
+Contacting
+Qualified
+Site Visit Scheduled
+Estimate in Preparation
+Estimate Sent
+Estimate Approved
+Contract Sent
+Contract Signed
+Deposit Pending
+Deposit Paid
+Job Scheduled
+Job In Progress
+Job Completed
+Invoice Sent
+Payment Pending
+Paid – Closed Won
+Lost
+Unqualified
+Cancelled
