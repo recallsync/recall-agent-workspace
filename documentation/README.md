@@ -1,8 +1,19 @@
 # RecallSync CLI documentation (this workspace)
 
-Guides for **coding agents and operators** in this business workspace. Each page explains what a RecallSync object **means for this tenant** and how to manage it with the global **`recallsync` CLI** — not raw REST and not `recallsync-app` code.
+Guides for **coding agents and operators** in this business workspace. Each **topic folder** explains what RecallSync objects mean for this tenant and how to manage them with the global **`recallsync` CLI** — not raw REST and not `recallsync-app` code.
 
-**Prerequisites (every page):**
+## Layout
+
+```text
+documentation/
+  README.md           ← you are here
+  pipeline/           ← CRM pipelines & stages
+  website/            ← sites, pages, forms, globals
+  automation/         ← workflows, CLI, node catalogue
+  agents/             ← primary/channel agents, tools, test-lead
+```
+
+## Prerequisites (every topic)
 
 - API key in `.env` (`RECALL_API_KEY` or `RECALLSYNC_API_KEY`)
 - Pass `--api-key "$RECALL_API_KEY"` on every command (see `.cursor/rules/recallsync-cli.mdc`)
@@ -11,8 +22,9 @@ Guides for **coding agents and operators** in this business workspace. Each page
 
 ## Topics
 
-| Doc | CLI commands |
-|-----|----------------|
-| [Pipelines and stages](./pipelines-and-stages.md) | `pipeline`, `stage` |
-
-More topics (agents, opportunities, automations, etc.) will be added here as this workspace grows.
+| Folder | Start here | CLI |
+|--------|------------|-----|
+| [pipeline/](./pipeline/) | [pipelines-and-stages.md](./pipeline/pipelines-and-stages.md) | `pipeline`, `stage` |
+| [website/](./website/) | [README.md](./website/README.md) | `website`, `funnel page`, `funnel form`, `website global` |
+| [automation/](./automation/) | [README.md](./automation/README.md) · [nodes/](./automation/nodes/README.md) | `automation` |
+| [agents/](./agents/) | [README.md](./agents/README.md) · [channel-agent-settings.md](./agents/channel-agent-settings.md) | `agent`, `test-lead` |

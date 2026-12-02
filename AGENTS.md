@@ -12,7 +12,7 @@ See `.cursor/rules/recallsync-cli.mdc` for the full rule.
 
 ## CLI how-to (read before CRM changes)
 
-Use **`documentation/`** for step-by-step CLI workflows and object semantics (e.g. [pipelines and stages](./documentation/pipelines-and-stages.md)). Run `--help` on the command if the doc and CLI disagree; then flag a gap to the human.
+Use **`documentation/<topic>/`** for step-by-step CLI workflows — e.g. [pipeline](./documentation/pipeline/pipelines-and-stages.md), [website](./documentation/website/README.md), [automation](./documentation/automation/README.md), [agents](./documentation/agents/README.md), [channel agent settings](./documentation/agents/channel-agent-settings.md) (auto-connect, Smart Connect, opportunity on connect). Run `--help` on the command if the doc and CLI disagree; then flag a gap to the human.
 
 ## Before testing agents
 

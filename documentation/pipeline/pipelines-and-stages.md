@@ -262,6 +262,7 @@ If someone changes names or stages in **app.recallsync.com**:
 ## Related CLI (not covered here)
 
 - **Opportunities** — deals on a stage: `opportunity list|create|update|delete` (requires `pipeline-id`, `stage-id`, etc.)
+- **Channel agent auto-connect** — putting a **new** inbound lead on a stage when the channel agent connects is **not** `opportunity create`. Set `autoConnectPipelineId` + `autoConnectStageId` on the channel agent — [channel-agent-settings.md](../agents/channel-agent-settings.md)
 - **Automations** — may reference pipeline stages in flows; see future documentation
 
 Official command reference: `@recallsync/cli` package (`recallsync pipeline --help`, `recallsync stage --help`).

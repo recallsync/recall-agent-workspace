@@ -2,7 +2,7 @@
 
 Pipelines and related ids synced from Recall via `recallsync` CLI.
 
-**How-to:** [documentation/pipelines-and-stages.md](../documentation/pipelines-and-stages.md)
+**How-to:** [documentation/pipeline/pipelines-and-stages.md](../documentation/pipeline/pipelines-and-stages.md)
 
 | Pipeline | Path |
 |----------|------|

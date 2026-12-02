@@ -27,8 +27,7 @@ Check designation:
 
 ```bash
 set -a && source .env && set +a
-curl -sS -H "Authorization: Bearer $RECALL_API_KEY" -H "Accept: application/json" \
-  https://app.recallsync.com/api/rest/test-lead
+recallsync --api-key "$RECALL_API_KEY" test-lead get --json
 ```
 
 Expect `"testLead": { "id": "...", ... }` matching `TEST_LEAD_ID`.
@@ -62,3 +61,7 @@ recallsync --api-key "$RECALL_API_KEY" agent channel test \
 ```
 
 `*.create.json` files are one-time create payloads kept for reference.
+
+## Auto-connect and pipeline/stage
+
+To auto-attach this agent on new website chat and (optionally) create an opportunity on a stage, see [`documentation/agents/channel-agent-settings.md`](../documentation/agents/channel-agent-settings.md). That is channel-agent configuration via `agent channel update`, not an automation.

@@ -74,10 +74,13 @@ Platform APIs, leads/journey, quotes, booking routes, embed/widget, plumber dash
 ```
 WORKSPACE.md          ← you are here (business + solution)
 AGENTS.md             ← coding-agent operating contract
-documentation/        ← RecallSync CLI guides (start with pipelines-and-stages.md)
+documentation/        ← CLI guides by topic (pipeline/, website/, automation/, …)
+websites/             ← optional on-disk page/form JSON + ids (see websites/README.md)
 .cursor/rules/        ← always-on rules (CLI + API key first)
 .env                  ← business API key (gitignored)
-agents/               ← primary + channel agent definitions (not created yet)
+agents/               ← primary + channel agent definitions
+crm/                  ← pipeline YAML synced from CLI
+automations/          ← optional flow JSON + ids (see automations/README.md)
 .claude/skills/       ← operator playbooks (not created yet)
 ```
 
@@ -98,3 +101,6 @@ agents/               ← primary + channel agent definitions (not created yet)
 - How website enquiries **enter** (widget webhook vs form POST → lead + conversation)
 - Journey events after book / quote send
 - Test `businessId` confirmed; display name + demo service area still TBD
+- Booking HTTP tools (getServices / getAvailability / bookAppointment) still need platform routes before `agent channel tools set`
+- Automation enrollment list/cancel not in CLI
+- Stage reorder still dashboard-only
