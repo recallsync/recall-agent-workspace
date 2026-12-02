@@ -7,6 +7,18 @@ provider: RECALLSYNC
 baseAgentType: STANDARD
 type: INTEGRATED
 agentMode: AUTO
-isActive: false
+isActive: true
 description: Website live chat receptionist for inbound plumbing enquiries (demo).
 promptFile: prompt.md
+
+# Auto-connect opportunity (CLI 2025-12-02)
+autoConnect: true
+smartConnect: false
+autoConnectPipelineId: f0942f15-6678-41a2-93fd-e952d2cf90bc
+autoConnectPipelineSlug: flowline-plumbing-co
+autoConnectPipelineName: Flowline Plumbing Co. — Sales & Job Pipeline
+autoConnectStageId: 4f4b89a0-e56a-40b7-9432-d678fea7a6dd
+autoConnectStageName: Contacting
+bookingEnabled: false
+enrollQualifiedAutomationId: 4a572631-e926-4ec8-b883-e0bb562d2014
+toolsFile: tools.yaml

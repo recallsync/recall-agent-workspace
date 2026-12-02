@@ -1,0 +1,24 @@
+{
+  "tools": [
+    {
+      "name": "enrollQualified",
+      "description": "Call ONLY after issue, address, name, and phone are collected. Enrolls Lead Qualified automation (stage, Slack, ops email). automationId must be 4a572631-e926-4ec8-b883-e0bb562d2014. Pass variablesJson as JSON string with issue, address, name, phone, optional email. If ok false, fix and retry once without alarming the visitor.",
+      "serverUrl": "https://app.recallsync.com/api/agent-tools/trigger-automation",
+      "headers": {},
+      "parameters": [
+        {
+          "name": "automationId",
+          "type": "string",
+          "description": "Always 4a572631-e926-4ec8-b883-e0bb562d2014",
+          "required": true
+        },
+        {
+          "name": "variablesJson",
+          "type": "string",
+          "description": "JSON object, e.g. {\"issue\":\"leak\",\"address\":\"78701\",\"name\":\"Jane\",\"phone\":\"+15125550100\",\"email\":\"jane@example.com\"}",
+          "required": true
+        }
+      ]
+    }
+  ]
+}

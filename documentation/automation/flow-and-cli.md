@@ -19,6 +19,7 @@
 - Every **`edges[]`** `source` and `target` must reference existing node ids.
 - Each node has unique `id` (string, 1–120 chars).
 - Node payloads must match the schema for their `type` — see [nodes/](./nodes/README.md).
+- Optional **`position`** `{ "x": number, "y": number }` on each node — dashboard canvas only; safe to set via CLI. Use [canvas-layout.md](./canvas-layout.md) for workspace spacing rules (`Y_STEP` 300, IF branches ±`BRANCH_X`).
 
 ### Edges
 
@@ -147,6 +148,8 @@ recallsync --api-key "$RECALL_API_KEY" automation update <automationId> \
 
 When updating **flow**, merge your edits into the latest `automation get` output — see [agent-workflow.md](./agent-workflow.md).
 
+After graph changes (especially from the dashboard), align coordinates before commit: [canvas-layout.md](./canvas-layout.md).
+
 ### Trigger (test enroll)
 
 ```bash
@@ -201,6 +204,7 @@ Cascades enrollments. Campaigns that pointed at this automation are set to null.
 
 ## Cross-links
 
+- Canvas `x`/`y`: [canvas-layout.md](./canvas-layout.md)
 - Node catalogue: [nodes/README.md](./nodes/README.md)
 - Expressions: [expressions.md](./expressions.md)
 - Pipeline ids for opportunity node: [../pipeline/pipelines-and-stages.md](../pipeline/pipelines-and-stages.md)

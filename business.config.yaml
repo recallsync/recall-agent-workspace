@@ -1,0 +1,44 @@
+# Harness configuration for this RecallSync tenant (Flowline plumbing demo).
+# Not secrets — ids and routing only. API key stays in .env.
+
+businessId: 59a0f4f5-44e1-42f4-9639-2c836c499877
+
+# Operational email for qualified / internal alerts (automation notification node `to`)
+notifyEmail: shubham.fusionsync@gmail.com
+
+pipeline:
+  slug: flowline-plumbing-co
+  id: f0942f15-6678-41a2-93fd-e952d2cf90bc
+
+stages:
+  contacting:
+    name: Contacting
+    id: 4f4b89a0-e56a-40b7-9432-d678fea7a6dd
+  qualified:
+    name: Qualified
+    id: 75756674-4050-439b-b380-d92533b50bf3
+  unqualified:
+    name: Unqualified
+    id: 05287f2f-7aa8-4e67-8b5f-08c72fc00fc9
+
+agents:
+  primaryQualification:
+    slug: qualification-agent
+    id: b73f85f7-174e-44e1-9ad5-9b0e5f15e9bf
+  webReceptionist:
+    slug: web-receptionist
+    id: f1a67ae5-4004-41e9-ad99-a7b1e5bfe7ac
+    channel: LIVE_CHAT
+    provider: RECALLSYNC
+
+# Set after automation create + human preflight (integrations/README.md)
+automations:
+  leadQualified:
+    slug: lead-qualified
+    id: 4a572631-e926-4ec8-b883-e0bb562d2014
+
+integrations:
+  emailDelivery: EMAIL_INTEGRATION
+  notifyEmail: shubham.fusionsync@gmail.com
+  slackChannelId: C0CNUANAXS8
+  slackChannelName: leads

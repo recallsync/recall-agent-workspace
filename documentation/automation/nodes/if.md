@@ -29,6 +29,10 @@
 | `contains` / `not_contains` | substring | Yes |
 | `exists` / `not_exists` | left is present / empty | No |
 
+## Canvas
+
+On the builder, place the **`if` on the main spine** (`x = 0` in this workspace), **true** branch to the **left**, **false** to the **right**, both one `Y_STEP` below the IF. Details: [../canvas-layout.md](../canvas-layout.md).
+
 ## Edges
 
 Two outbound edges from this node:

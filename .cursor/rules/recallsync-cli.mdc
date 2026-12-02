@@ -32,7 +32,12 @@ Do not rely on a shell-exported `RECALL_API_KEY` unless the user already set it.
 - On failure, surface the CLI error. Do not retry by bypassing the CLI.
 - Persist returned ids into the matching YAML in `agents/` when we start syncing agents.
 
+## Integrations
+
+- Read **[INTEGRATIONS.md](../../INTEGRATIONS.md)** for this tenant’s connection status before automations that use Slack, email, SMS, or WhatsApp.
+- Full catalog: **documentation/integrations/README.md**. Do not connect integrations from this repo — ask the human.
+
 ## Before `agent channel test`
 
-- Confirm LLM key is connected (**Settings → Integrations**) — ask the human; do not assume.
+- Confirm LLM key is connected (**Settings → Integrations**) — check `INTEGRATIONS.md` / ask the human; do not assume.
 - Use `TEST_LEAD_ID` from `.env` with `--lead-id`. If missing, `lead get` / ask to create Test Lead (`testlead@gmail.com`) and update `.env`.

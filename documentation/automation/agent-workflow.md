@@ -23,6 +23,7 @@ Same discipline as [website agent-workflow](../website/agent-workflow.md): **pul
 | New automation | `agent primary list` → pick `primaryAgentId` → build flow → `create` |
 | Change copy on a step | `get` → edit node in `flow.nodes` → `update` |
 | Add branch | `get` → add `if` node + edges with handles → `update` |
+| Tidy canvas / sync positions | `get` → `.temp/*.get.json` → layout script → `update --file .temp/*.layout.json` — [canvas-layout.md](./canvas-layout.md) |
 | Go live | `update --status ACTIVE` after human confirms |
 | Test on test lead | `trigger --test --lead-id` |
 | Webhook from form | Configure `trigger` WEBHOOK + `leadMapping`; wire URL in form/webhook config (platform) |
@@ -41,6 +42,8 @@ When unsure, `get` and ask.
 ---
 
 ## Dependencies checklist
+
+**Integrations:** read [INTEGRATIONS.md](../../INTEGRATIONS.md) and run the preflight in [integrations/README.md](../integrations/README.md) before `slackMessage` / email `notification`.
 
 Before adding nodes, confirm:
 
@@ -69,4 +72,17 @@ Before adding nodes, confirm:
 
 ## Workspace hygiene
 
-After create/update, refresh `automations/<slug>/automation.yaml` and `flow.json` from CLI response so the repo matches remote.
+After create/update, refresh `automations/<slug>/automation.yaml` and **`flow.json`** so the repo matches remote.
+
+**Ephemeral CLI buffers** go under **`.temp/`** (gitignored) — not under `automations/<slug>/`:
+
+| File | Committed? |
+|------|------------|
+| `.temp/<slug>.get.json` | No — `automation get` before merge |
+| `.temp/<slug>.layout.json` | No — flow-only `update --file` |
+| `automations/<slug>/flow.json` | **Yes** — canonical harness |
+| `automations/<slug>/automation.yaml` | **Yes** |
+
+Agents may keep payloads in memory when the shell allows; otherwise use `.temp/`. Do not add `flow.remote.json`, `flow.patched.json`, or response dumps to automation folders.
+
+When the human adds or moves nodes in the dashboard, **get → layout script → update** so spine and `if` branches follow [canvas-layout.md](./canvas-layout.md) (`MAIN_X`, `Y_STEP`, `BRANCH_X`).

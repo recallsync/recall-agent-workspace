@@ -12,7 +12,15 @@ See `.cursor/rules/recallsync-cli.mdc` for the full rule.
 
 ## CLI how-to (read before CRM changes)
 
-Use **`documentation/<topic>/`** for step-by-step CLI workflows — e.g. [pipeline](./documentation/pipeline/pipelines-and-stages.md), [website](./documentation/website/README.md), [automation](./documentation/automation/README.md), [agents](./documentation/agents/README.md), [channel agent settings](./documentation/agents/channel-agent-settings.md) (auto-connect, Smart Connect, opportunity on connect). Run `--help` on the command if the doc and CLI disagree; then flag a gap to the human.
+Use **`documentation/<topic>/`** for step-by-step CLI workflows — e.g. [pipeline](./documentation/pipeline/pipelines-and-stages.md), [website](./documentation/website/README.md), [automation](./documentation/automation/README.md), [agents](./documentation/agents/README.md), [channel agent settings](./documentation/agents/channel-agent-settings.md) (auto-connect, Smart Connect, opportunity on connect), [integrations](./documentation/integrations/README.md). Run `--help` on the command if the doc and CLI disagree; then flag a gap to the human.
+
+## Integrations (read, do not connect)
+
+- **Tenant status:** [INTEGRATIONS.md](./INTEGRATIONS.md) — what is connected for this business.
+- **Catalog + preflight:** [documentation/integrations/README.md](./documentation/integrations/README.md).
+- **Harness ids:** [business.config.yaml](./business.config.yaml).
+
+Before adding `slackMessage`, `notification` (email/SMS), or customer messaging channel agents, confirm the integration is **connected** in `INTEGRATIONS.md`. If `unknown` or `not_connected`, stop and ask the human — do not ship automations that fail at runtime.
 
 ## Before testing agents
 

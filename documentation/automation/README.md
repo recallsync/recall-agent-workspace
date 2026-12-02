@@ -29,6 +29,7 @@ Automation (record)
 | Doc | Contents |
 |-----|----------|
 | [flow-and-cli.md](./flow-and-cli.md) | Flow rules, CLI commands, statuses, trigger/test enroll |
+| [canvas-layout.md](./canvas-layout.md) | Node `position` {x,y}, spine, IF branches, layout script workflow |
 | [agent-workflow.md](./agent-workflow.md) | Get-before-update, when to edit flow vs metadata |
 | [expressions.md](./expressions.md) | Template variables and prior-node outputs |
 | [nodes/README.md](./nodes/README.md) | Index of every node type → per-node pages |
@@ -41,18 +42,22 @@ Automation (record)
 | Follow-up SMS | `wait` → `sendMessage` (SMS) |
 | Qualification branch | `if` on lead field or trigger payload |
 | Hand off to sub-flow | `triggerAutomation` |
-| Team alert | `notification` or `slackMessage` |
+| Team alert | `notification` or `slackMessage` — preflight [integrations](../integrations/README.md) |
+| Chat → Qualified stage | Tool + `automation trigger` — see [qualified-handoff](../integrations/qualified-handoff.md) |
 
 Primary agent for the automation should match the channel you use in **sendMessage** (often the same qualification / receptionist primary agent).
 
 ## Workspace files (recommended)
 
 ```text
+.temp/                  # gitignored CLI buffers (<slug>.get.json, <slug>.layout.json)
 automations/<automation-slug>/
   automation.yaml       # id, name, primaryAgentId, status
-  flow.json             # full flow for create/update --file
+  flow.json             # committed harness (canonical flow)
   flow.create.json      # optional snapshot from first create
 ```
+
+After dashboard or CLI graph edits, run the canvas layout workflow in [canvas-layout.md](./canvas-layout.md); use `.temp/` for ephemeral get/layout files.
 
 Ids from CLI `--json` only — never invented.
 

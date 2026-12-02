@@ -4,6 +4,18 @@
 |---------|---------|------|
 | Qualification Agent | Web Receptionist | `primary-agents/qualification-agent/` |
 
+**Roles:** The **primary** agent is the journey job (qualify → book/hand off). The **channel** agent is the surface (website live chat) that runs the prompt/tools for that job. Web Receptionist is not a separate primary—it sits under Qualification Agent.
+
+## CLI
+
+Global `recallsync` is npm-linked to `recallsync-cli`. If you see `Cannot find package 'commander'`, run `npm install` in that repo, then retry.
+
+```bash
+recallsync --api-key "$RECALL_API_KEY" agent channel get f1a67ae5-4004-41e9-ad99-a7b1e5bfe7ac --json
+```
+
+Sync from Recall → repo: save JSON snapshot to `channel-agents/<slug>/channel.remote.snapshot.json` and update `channel.yaml` + `prompt.md` from the response.
+
 ## Business setup (manual)
 
 | Step | Status | Notes |
@@ -27,7 +39,8 @@ Check designation:
 
 ```bash
 set -a && source .env && set +a
-recallsync --api-key "$RECALL_API_KEY" test-lead get --json
+curl -sS -H "Authorization: Bearer $RECALL_API_KEY" -H "Accept: application/json" \
+  https://app.recallsync.com/api/rest/test-lead
 ```
 
 Expect `"testLead": { "id": "...", ... }` matching `TEST_LEAD_ID`.
@@ -62,6 +75,7 @@ recallsync --api-key "$RECALL_API_KEY" agent channel test \
 
 `*.create.json` files are one-time create payloads kept for reference.
 
-## Auto-connect and pipeline/stage
+## Auto-connect, qualified handoff, integrations
 
-To auto-attach this agent on new website chat and (optionally) create an opportunity on a stage, see [`documentation/agents/channel-agent-settings.md`](../documentation/agents/channel-agent-settings.md). That is channel-agent configuration via `agent channel update`, not an automation.
+- **Contacting on new chat:** `channel.autoconnect.update.json` + [channel-agent-settings](../documentation/agents/channel-agent-settings.md).
+- **Qualified + Slack/email:** [qualified-handoff](../documentation/integrations/qualified-handoff.md) — read [INTEGRATIONS.md](../INTEGRATIONS.md) before building automations.

@@ -11,6 +11,7 @@ documentation/
   website/            ← sites, pages, forms, globals
   automation/         ← workflows, CLI, node catalogue
   agents/             ← primary/channel agents, tools, test-lead
+  integrations/       ← platform integration catalog + qualified handoff plan
 ```
 
 ## Prerequisites (every topic)
@@ -28,3 +29,4 @@ documentation/
 | [website/](./website/) | [README.md](./website/README.md) | `website`, `funnel page`, `funnel form`, `website global` |
 | [automation/](./automation/) | [README.md](./automation/README.md) · [nodes/](./automation/nodes/README.md) | `automation` |
 | [agents/](./agents/) | [README.md](./agents/README.md) · [channel-agent-settings.md](./agents/channel-agent-settings.md) | `agent`, `test-lead` |
+| [integrations/](./integrations/) | [README.md](./integrations/README.md) · [qualified-handoff.md](./integrations/qualified-handoff.md) | — (preflight; tenant ledger: [INTEGRATIONS.md](../INTEGRATIONS.md)) |

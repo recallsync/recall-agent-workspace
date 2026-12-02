@@ -1,0 +1,70 @@
+{
+  "name": "Lead Qualified",
+  "primaryAgentId": "b73f85f7-174e-44e1-9ad5-9b0e5f15e9bf",
+  "description": "Website chat qualified handoff: update lead, move opportunity to Qualified, Slack #leads, ops email.",
+  "status": "DRAFT",
+  "flow": {
+    "version": 1,
+    "entryNodeId": "trigger-qualified",
+    "nodes": [
+      {
+        "id": "trigger-qualified",
+        "type": "trigger",
+        "triggerType": "LEAD_ENROLLED",
+        "name": "Lead enrolled"
+      },
+      {
+        "id": "update-lead-1",
+        "type": "updateLead",
+        "name": "Sync intake fields",
+        "updates": [
+          { "kind": "lead", "field": "name", "value": "{{automation.name}}" },
+          { "kind": "lead", "field": "phone", "value": "{{automation.phone}}" },
+          { "kind": "lead", "field": "email", "value": "{{automation.email}}" },
+          { "kind": "lead", "field": "message", "value": "{{automation.issue}}" },
+          { "kind": "lead", "field": "zipCode", "value": "{{automation.address}}" }
+        ]
+      },
+      {
+        "id": "opp-qualified",
+        "type": "opportunity",
+        "name": "Move to Qualified",
+        "action": "update",
+        "pipelineId": "f0942f15-6678-41a2-93fd-e952d2cf90bc",
+        "stageId": "75756674-4050-439b-b380-d92533b50bf3",
+        "opportunityName": "{{lead.name}}",
+        "description": "Qualified via website chat",
+        "value": "",
+        "source": "website_chat",
+        "opportunityId": ""
+      },
+      {
+        "id": "journey-1",
+        "type": "journey",
+        "name": "Journey note",
+        "text": "Qualified via website chat — intake passed to team."
+      },
+      {
+        "id": "email-1",
+        "type": "notification",
+        "name": "Email ops",
+        "channel": "EMAIL",
+        "emailDelivery": "EMAIL_INTEGRATION",
+        "to": "shubham.fusionsync@gmail.com",
+        "subject": "Qualified lead — {{lead.name}}",
+        "body": "A website chat lead was marked qualified.\n\nName: {{lead.name}}\nPhone: {{automation.phone}}\nEmail: {{automation.email}}\nIssue: {{automation.issue}}\nLocation / ZIP: {{automation.address}}\n\nOpportunity moved to Qualified on Flowline pipeline.",
+        "from": "",
+        "templateId": "",
+        "bodyValues": [],
+        "headerText": "",
+        "buttonValues": []
+      }
+    ],
+    "edges": [
+      { "id": "e1", "source": "trigger-qualified", "target": "update-lead-1" },
+      { "id": "e2", "source": "update-lead-1", "target": "opp-qualified" },
+      { "id": "e3", "source": "opp-qualified", "target": "journey-1" },
+      { "id": "e4", "source": "journey-1", "target": "email-1" }
+    ]
+  }
+}

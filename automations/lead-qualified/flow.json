@@ -1,0 +1,225 @@
+{
+  "id": "4a572631-e926-4ec8-b883-e0bb562d2014",
+  "name": "Lead Qualified",
+  "description": "Website chat qualified handoff: update lead, move opportunity to Qualified, Slack #leads, ops email.",
+  "status": "ACTIVE",
+  "flow": {
+    "version": 2,
+    "entryNodeId": "trigger-qualified",
+    "nodes": [
+      {
+        "id": "trigger-qualified",
+        "name": "Lead enrolled",
+        "type": "trigger",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "triggerType": "LEAD_ENROLLED"
+      },
+      {
+        "id": "update-lead-1",
+        "name": "Sync intake fields",
+        "type": "updateLead",
+        "updates": [
+          {
+            "kind": "lead",
+            "field": "name",
+            "value": "{{automation.name}}"
+          },
+          {
+            "kind": "lead",
+            "field": "phone",
+            "value": "{{automation.phone}}"
+          },
+          {
+            "kind": "lead",
+            "field": "email",
+            "value": "{{automation.email}}"
+          },
+          {
+            "kind": "lead",
+            "field": "message",
+            "value": "{{automation.issue}}"
+          },
+          {
+            "kind": "lead",
+            "field": "zipCode",
+            "value": "{{automation.address}}"
+          }
+        ],
+        "position": {
+          "x": 0,
+          "y": 300
+        }
+      },
+      {
+        "id": "opp-qualified",
+        "name": "Move to Qualified",
+        "type": "opportunity",
+        "value": "",
+        "action": "update",
+        "source": "website_chat",
+        "stageId": "75756674-4050-439b-b380-d92533b50bf3",
+        "position": {
+          "x": 0,
+          "y": 600
+        },
+        "pipelineId": "f0942f15-6678-41a2-93fd-e952d2cf90bc",
+        "description": "Qualified via website chat",
+        "opportunityId": "",
+        "opportunityName": "{{lead.name}}"
+      },
+      {
+        "id": "journey-1",
+        "name": "Journey note",
+        "text": "Qualified via website chat — intake passed to team.",
+        "type": "journey",
+        "position": {
+          "x": 0,
+          "y": 900
+        }
+      },
+      {
+        "id": "email-1",
+        "to": "shubham.fusionsync@gmail.com",
+        "body": "A website chat lead was marked qualified.\n\nName: {{lead.name}}\nPhone: {{automation.phone}}\nEmail: {{automation.email}}\nIssue: {{automation.issue}}\nLocation / ZIP: {{automation.address}}\n\nOpportunity moved to Qualified on Flowline pipeline.",
+        "from": "",
+        "name": "Email ops",
+        "type": "notification",
+        "channel": "EMAIL",
+        "subject": "Qualified lead — {{lead.name}}",
+        "position": {
+          "x": 0,
+          "y": 1200
+        },
+        "bodyValues": [],
+        "headerText": "",
+        "templateId": "",
+        "buttonValues": [],
+        "emailDelivery": "EMAIL_INTEGRATION"
+      },
+      {
+        "id": "slack-mx67ifiv-t97a",
+        "name": "Slack message",
+        "text": "A website chat lead was marked qualified.\n\nName: {{lead.name}}\nPhone: {{automation.phone}}\nEmail: {{automation.email}}\nIssue: {{automation.issue}}\nLocation / ZIP: {{automation.address}}\n\nOpportunity moved to Qualified on Flowline pipeline.",
+        "type": "slackMessage",
+        "position": {
+          "x": 0,
+          "y": 1500
+        },
+        "channelId": "C0CNUANAXS8",
+        "channelName": "leads"
+      },
+      {
+        "id": "if-mx67pjxl-edw3",
+        "name": "IF",
+        "type": "if",
+        "match": "all",
+        "position": {
+          "x": 0,
+          "y": 1800
+        },
+        "conditions": [
+          {
+            "id": "cond-mx67pjxl-npdb",
+            "left": "{{automation.address}}",
+            "right": "78704",
+            "operator": "contains",
+            "rightType": "string"
+          }
+        ]
+      },
+      {
+        "id": "tags-mx67r49e-lerh",
+        "name": "Add tags",
+        "type": "tags",
+        "action": "add",
+        "position": {
+          "x": -320,
+          "y": 2100
+        },
+        "tagNames": "78704"
+      },
+      {
+        "id": "tags-mx67r7j2-zps0",
+        "name": "Add tags_Copy",
+        "type": "tags",
+        "action": "add",
+        "position": {
+          "x": 320,
+          "y": 2100
+        },
+        "tagNames": "not-78704"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "type": "step",
+        "source": "trigger-qualified",
+        "target": "update-lead-1",
+        "sourceHandle": null,
+        "targetHandle": "in"
+      },
+      {
+        "id": "e2",
+        "type": "step",
+        "source": "update-lead-1",
+        "target": "opp-qualified",
+        "sourceHandle": null,
+        "targetHandle": "in"
+      },
+      {
+        "id": "e3",
+        "type": "step",
+        "source": "opp-qualified",
+        "target": "journey-1",
+        "sourceHandle": null,
+        "targetHandle": "in"
+      },
+      {
+        "id": "e4",
+        "type": "step",
+        "source": "journey-1",
+        "target": "email-1",
+        "sourceHandle": null,
+        "targetHandle": "in"
+      },
+      {
+        "id": "e-email-1-slack-mx67ifiv-t97a",
+        "type": "step",
+        "source": "email-1",
+        "target": "slack-mx67ifiv-t97a",
+        "sourceHandle": null,
+        "targetHandle": "in"
+      },
+      {
+        "id": "e-slack-mx67ifiv-t97a-if-mx67pjxl-edw3",
+        "type": "step",
+        "source": "slack-mx67ifiv-t97a",
+        "target": "if-mx67pjxl-edw3",
+        "sourceHandle": null,
+        "targetHandle": "in"
+      },
+      {
+        "id": "e-if-mx67pjxl-edw3-tags-mx67r49e-lerh",
+        "type": "step",
+        "source": "if-mx67pjxl-edw3",
+        "target": "tags-mx67r49e-lerh",
+        "sourceHandle": "true",
+        "targetHandle": "in"
+      },
+      {
+        "id": "e-if-mx67pjxl-edw3-tags-mx67r7j2-zps0-1796221257130",
+        "type": "step",
+        "source": "if-mx67pjxl-edw3",
+        "target": "tags-mx67r7j2-zps0",
+        "sourceHandle": "false",
+        "targetHandle": "in"
+      }
+    ]
+  },
+  "primaryAgentId": "b73f85f7-174e-44e1-9ad5-9b0e5f15e9bf",
+  "webhookPath": "/api/webhook/automation/4a572631-e926-4ec8-b883-e0bb562d2014"
+}

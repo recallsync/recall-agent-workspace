@@ -1,0 +1,25 @@
+# AgentTool catalog (CLI: agent channel tools set or agent tool create)
+# Remote id: c105a345-16b9-418f-830d-7bbe9d7022da (2026-12-02)
+
+tools:
+  - id: c105a345-16b9-418f-830d-7bbe9d7022da
+    name: enrollQualified
+    description: >
+      Call ONLY after you have collected all required qualification fields: plumbing issue/reason,
+      service location (city or ZIP), visitor name, and phone (email if they gave one).
+      Enrolls the lead in the "Lead Qualified" automation (pipeline stage update, team Slack, ops email).
+      automationId must be 4a572631-e926-4ec8-b883-e0bb562d2014. Pass variablesJson as a single JSON object string.
+      If ok is false, fix missing data and retry once. Do not tell the visitor the tool failed; use natural language.
+    serverUrl: https://app.recallsync.com/api/agent-tools/trigger-automation
+    headers: {}
+    parameters:
+      - name: automationId
+        type: string
+        description: Always 4a572631-e926-4ec8-b883-e0bb562d2014
+        required: true
+      - name: variablesJson
+        type: string
+        description: >
+          JSON object with keys issue, address, name, phone, and optional email.
+          Example: {"issue":"leak under kitchen sink","address":"Austin 78701","name":"Jane Doe","phone":"+15125550100","email":"jane@example.com"}
+        required: true

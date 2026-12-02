@@ -1,0 +1,144 @@
+{
+  "id": "4a572631-e926-4ec8-b883-e0bb562d2014",
+  "name": "Lead Qualified",
+  "description": "Website chat qualified handoff: update lead, move opportunity to Qualified, Slack #leads, ops email.",
+  "status": "DRAFT",
+  "flow": {
+    "edges": [
+      {
+        "id": "e1",
+        "type": "step",
+        "source": "trigger-qualified",
+        "target": "update-lead-1",
+        "sourceHandle": null,
+        "targetHandle": "in"
+      },
+      {
+        "id": "e2",
+        "type": "step",
+        "source": "update-lead-1",
+        "target": "opp-qualified",
+        "sourceHandle": null,
+        "targetHandle": "in"
+      },
+      {
+        "id": "e3",
+        "type": "step",
+        "source": "opp-qualified",
+        "target": "journey-1",
+        "sourceHandle": null,
+        "targetHandle": "in"
+      },
+      {
+        "id": "e4",
+        "type": "step",
+        "source": "journey-1",
+        "target": "email-1",
+        "sourceHandle": null,
+        "targetHandle": "in"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "trigger-qualified",
+        "name": "Lead enrolled",
+        "type": "trigger",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "triggerType": "LEAD_ENROLLED"
+      },
+      {
+        "id": "update-lead-1",
+        "name": "Sync intake fields",
+        "type": "updateLead",
+        "updates": [
+          {
+            "kind": "lead",
+            "field": "name",
+            "value": "{{automation.name}}"
+          },
+          {
+            "kind": "lead",
+            "field": "phone",
+            "value": "{{automation.phone}}"
+          },
+          {
+            "kind": "lead",
+            "field": "email",
+            "value": "{{automation.email}}"
+          },
+          {
+            "kind": "lead",
+            "field": "message",
+            "value": "{{automation.issue}}"
+          },
+          {
+            "kind": "lead",
+            "field": "zipCode",
+            "value": "{{automation.address}}"
+          }
+        ],
+        "position": {
+          "x": 0,
+          "y": 140
+        }
+      },
+      {
+        "id": "opp-qualified",
+        "name": "Move to Qualified",
+        "type": "opportunity",
+        "value": "",
+        "action": "update",
+        "source": "website_chat",
+        "stageId": "75756674-4050-439b-b380-d92533b50bf3",
+        "position": {
+          "x": 0,
+          "y": 280
+        },
+        "pipelineId": "f0942f15-6678-41a2-93fd-e952d2cf90bc",
+        "description": "Qualified via website chat",
+        "opportunityId": "",
+        "opportunityName": "{{lead.name}}"
+      },
+      {
+        "id": "journey-1",
+        "name": "Journey note",
+        "text": "Qualified via website chat — intake passed to team.",
+        "type": "journey",
+        "position": {
+          "x": 0,
+          "y": 420
+        }
+      },
+      {
+        "id": "email-1",
+        "to": "shubham.fusionsync@gmail.com",
+        "body": "A website chat lead was marked qualified.\n\nName: {{lead.name}}\nPhone: {{automation.phone}}\nEmail: {{automation.email}}\nIssue: {{automation.issue}}\nLocation / ZIP: {{automation.address}}\n\nOpportunity moved to Qualified on Flowline pipeline.",
+        "from": "",
+        "name": "Email ops",
+        "type": "notification",
+        "channel": "EMAIL",
+        "subject": "Qualified lead — {{lead.name}}",
+        "position": {
+          "x": 0,
+          "y": 560
+        },
+        "bodyValues": [],
+        "headerText": "",
+        "templateId": "",
+        "buttonValues": [],
+        "emailDelivery": "EMAIL_INTEGRATION"
+      }
+    ],
+    "version": 2,
+    "entryNodeId": "trigger-qualified"
+  },
+  "businessId": "59a0f4f5-44e1-42f4-9639-2c836c499877",
+  "agencyId": "2a94be31-1bf4-4e24-9d3d-e07a304a1960",
+  "primaryAgentId": "b73f85f7-174e-44e1-9ad5-9b0e5f15e9bf",
+  "webhookSecret": null,
+  "createdAt": "2026-12-02T10:03:11.370Z",
+  "updatedAt": "2026-12-02T10:03:11.370Z"
+}

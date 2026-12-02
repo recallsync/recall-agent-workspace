@@ -1,0 +1,21 @@
+id: 4a572631-e926-4ec8-b883-e0bb562d2014
+slug: lead-qualified
+name: Lead Qualified
+status: ACTIVE
+primaryAgentId: b73f85f7-174e-44e1-9ad5-9b0e5f15e9bf
+description: Website chat qualified handoff — update lead, Qualified stage, Slack #leads, Mailgun ops email.
+
+trigger: LEAD_ENROLLED
+enrolledBy: agent tool enrollQualified → POST /api/agent-tools/trigger-automation
+
+slack:
+  channelId: C0CNUANAXS8
+  channelName: leads
+  nodeId: slack-mx67ifiv-t97a
+
+# ZIP branch (78704) after notifications — layout: IF on spine, tag steps left/right
+ifNode:
+  id: if-mx67pjxl-edw3
+  condition: "{{automation.address}}" contains "78704"
+  trueTags: tags-mx67r49e-lerh # tag 78704
+  falseTags: tags-mx67r7j2-zps0 # tag not-78704

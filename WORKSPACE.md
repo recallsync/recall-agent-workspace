@@ -14,7 +14,7 @@ Central brief for this RecallSync **business workspace**.
 | **Auth** | API key in `.env` → always `--api-key` on `recallsync` |
 | **businessId** | `59a0f4f5-44e1-42f4-9639-2c836c499877` |
 | **Display name** | *Unknown from CLI — set when we have it from the dashboard* |
-| **CRM state** | Primary agent + Web Receptionist channel created; prompt synced from repo. No website/tools yet. |
+| **CRM state** | Web Receptionist + **Lead Qualified** automation (ACTIVE); `enrollQualified` tool wired. Auto-connect → **Contacting**. Slack **#leads** (`C0CNUANAXS8`) on automation. |
 | **Primary agent** | Qualification Agent (`b73f85f7-174e-44e1-9ad5-9b0e5f15e9bf`) |
 | **Channel agent** | Web Receptionist — LIVE_CHAT / RECALLSYNC (`f1a67ae5-4004-41e9-ad99-a7b1e5bfe7ac`), paused |
 
@@ -73,8 +73,10 @@ Platform APIs, leads/journey, quotes, booking routes, embed/widget, plumber dash
 
 ```
 WORKSPACE.md          ← you are here (business + solution)
+INTEGRATIONS.md       ← this tenant: which integrations are connected
+business.config.yaml  ← notify email, pipeline/stage ids, automation placeholders
 AGENTS.md             ← coding-agent operating contract
-documentation/        ← CLI guides by topic (pipeline/, website/, automation/, …)
+documentation/        ← CLI guides by topic (pipeline/, website/, automation/, integrations/, …)
 websites/             ← optional on-disk page/form JSON + ids (see websites/README.md)
 .cursor/rules/        ← always-on rules (CLI + API key first)
 .env                  ← business API key (gitignored)
