@@ -1,0 +1,867 @@
+{
+  "title": "Home",
+  "slug": "home",
+  "metaTitle": "Flowline Plumbing — Austin",
+  "metaDescription": "Licensed Austin plumbers for kitchens, baths, water heaters, and emergencies. Request service or call 24/7.",
+  "document": {
+    "version": 2,
+    "googleFont": "Cormorant Garamond",
+    "pageClassName": "bg-[#F3EEE6] text-[#14181F] antialiased",
+    "pageEffects": "grain",
+    "sections": [
+      {
+        "id": "sec-hero",
+        "type": "section",
+        "className": "relative min-h-[88vh] flex items-center justify-center text-center",
+        "bgImageUrl": "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=2400&q=80",
+        "bgOverlayClassName": "bg-gradient-to-t from-black/80 via-black/35 to-black/15",
+        "containerClassName": "relative z-10 mx-auto w-full max-w-[1280px] px-5 lg:px-8 py-28 text-center",
+        "rows": [
+          {
+            "id": "row-hero",
+            "type": "row",
+            "className": "max-w-3xl mx-auto w-full text-center",
+            "columns": [
+              {
+                "id": "col-hero",
+                "type": "column",
+                "className": "mx-auto flex flex-col items-center text-center",
+                "elements": [
+                  {
+                    "id": "el-hero-kicker",
+                    "type": "paragraph",
+                    "text": "Austin  ·  Licensed journeymen  ·  24/7",
+                    "className": "text-[12px] font-sans uppercase tracking-[0.28em] text-white/80 mb-6"
+                  },
+                  {
+                    "id": "el-hero-h1",
+                    "type": "heading",
+                    "tag": "h1",
+                    "text": "Trusted plumbing for homes that expect more.",
+                    "className": "text-white text-5xl md:text-7xl font-medium leading-[0.95] mb-8",
+                    "style": {
+                      "fontFamily": "Cormorant Garamond, Georgia, serif"
+                    }
+                  },
+                  {
+                    "id": "el-hero-p",
+                    "type": "paragraph",
+                    "text": "From a quiet drip to a midnight flood — Flowline restores the rooms you live in, then leaves them cleaner than we found them.",
+                    "className": "font-sans text-[17px] leading-relaxed text-white/80 max-w-xl mx-auto mb-10 text-center"
+                  }
+                ],
+                "rows": [
+                  {
+                    "id": "row-hero-cta",
+                    "type": "row",
+                    "className": "flex flex-wrap gap-3 justify-center",
+                    "columns": [
+                      {
+                        "id": "col-cta-1",
+                        "type": "column",
+                        "className": "",
+                        "elements": [
+                          {
+                            "id": "el-hero-btn",
+                            "type": "button",
+                            "label": "Request Service",
+                            "href": "/contact",
+                            "className": "inline-flex rounded-full bg-[#2563EB] px-8 py-3.5 text-[14px] font-semibold text-white shadow-[0_16px_40px_rgba(37,99,235,0.35)] hover:bg-[#1D4ED8] transition-colors"
+                          }
+                        ],
+                        "rows": []
+                      },
+                      {
+                        "id": "col-cta-2",
+                        "type": "column",
+                        "className": "",
+                        "elements": [
+                          {
+                            "id": "el-hero-call",
+                            "type": "button",
+                            "label": "Call Now",
+                            "href": "tel:+15125550100",
+                            "className": "inline-flex rounded-full border border-white/40 bg-white/10 backdrop-blur px-8 py-3.5 text-[14px] font-semibold text-white hover:bg-white/20 transition-colors"
+                          }
+                        ],
+                        "rows": []
+                      }
+                    ],
+                    "layoutMode": "flex"
+                  },
+                  {
+                    "id": "row-hero-map",
+                    "type": "row",
+                    "className": "mt-6 flex flex-wrap items-center justify-center gap-2",
+                    "layoutMode": "flex",
+                    "columns": [
+                      {
+                        "id": "col-hero-map-icon",
+                        "type": "column",
+                        "className": "shrink-0",
+                        "elements": [
+                          {
+                            "id": "el-hero-map-icon",
+                            "type": "icon",
+                            "name": "MapPin",
+                            "className": "h-5 w-5 text-white"
+                          }
+                        ],
+                        "rows": []
+                      },
+                      {
+                        "id": "col-hero-map-btn",
+                        "type": "column",
+                        "className": "",
+                        "elements": [
+                          {
+                            "id": "el-hero-map",
+                            "type": "button",
+                            "label": "Open map",
+                            "href": "https://www.google.com/maps/search/?api=1&query=South+Congress+Avenue,+Austin,+TX+78704",
+                            "className": "inline-flex items-center gap-2 font-sans text-[14px] font-semibold text-white underline-offset-4 hover:underline"
+                          }
+                        ],
+                        "rows": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sec-proof",
+        "type": "section",
+        "className": "bg-[#F3EEE6]",
+        "containerClassName": "relative z-10 mx-auto max-w-[1280px] px-5 lg:px-8 py-16 md:py-20",
+        "rows": [
+          {
+            "id": "row-proof",
+            "type": "row",
+            "className": "grid grid-cols-2 md:grid-cols-4 gap-px bg-[#E4DDD0] rounded-2xl overflow-hidden ring-1 ring-[#E4DDD0]",
+            "columns": [
+              {
+                "id": "col-proof-0",
+                "type": "column",
+                "className": "bg-[#F3EEE6] px-6 py-10 text-center",
+                "elements": [
+                  {
+                    "id": "el-proof-n-0",
+                    "type": "heading",
+                    "tag": "h3",
+                    "text": "4.9",
+                    "className": "text-4xl md:text-5xl font-medium text-[#0E2340]",
+                    "style": {
+                      "fontFamily": "Cormorant Garamond, Georgia, serif"
+                    }
+                  },
+                  {
+                    "id": "el-proof-l-0",
+                    "type": "paragraph",
+                    "text": "Google rating",
+                    "className": "mt-2 font-sans text-[12px] uppercase tracking-[0.18em] text-[#5C6570]"
+                  }
+                ],
+                "rows": []
+              },
+              {
+                "id": "col-proof-1",
+                "type": "column",
+                "className": "bg-[#F3EEE6] px-6 py-10 text-center",
+                "elements": [
+                  {
+                    "id": "el-proof-n-1",
+                    "type": "heading",
+                    "tag": "h3",
+                    "text": "2,400+",
+                    "className": "text-4xl md:text-5xl font-medium text-[#0E2340]",
+                    "style": {
+                      "fontFamily": "Cormorant Garamond, Georgia, serif"
+                    }
+                  },
+                  {
+                    "id": "el-proof-l-1",
+                    "type": "paragraph",
+                    "text": "homes restored",
+                    "className": "mt-2 font-sans text-[12px] uppercase tracking-[0.18em] text-[#5C6570]"
+                  }
+                ],
+                "rows": []
+              },
+              {
+                "id": "col-proof-2",
+                "type": "column",
+                "className": "bg-[#F3EEE6] px-6 py-10 text-center",
+                "elements": [
+                  {
+                    "id": "el-proof-n-2",
+                    "type": "heading",
+                    "tag": "h3",
+                    "text": "18 min",
+                    "className": "text-4xl md:text-5xl font-medium text-[#0E2340]",
+                    "style": {
+                      "fontFamily": "Cormorant Garamond, Georgia, serif"
+                    }
+                  },
+                  {
+                    "id": "el-proof-l-2",
+                    "type": "paragraph",
+                    "text": "avg. dispatch",
+                    "className": "mt-2 font-sans text-[12px] uppercase tracking-[0.18em] text-[#5C6570]"
+                  }
+                ],
+                "rows": []
+              },
+              {
+                "id": "col-proof-3",
+                "type": "column",
+                "className": "bg-[#F3EEE6] px-6 py-10 text-center",
+                "elements": [
+                  {
+                    "id": "el-proof-n-3",
+                    "type": "heading",
+                    "tag": "h3",
+                    "text": "24/7",
+                    "className": "text-4xl md:text-5xl font-medium text-[#0E2340]",
+                    "style": {
+                      "fontFamily": "Cormorant Garamond, Georgia, serif"
+                    }
+                  },
+                  {
+                    "id": "el-proof-l-3",
+                    "type": "paragraph",
+                    "text": "emergency line",
+                    "className": "mt-2 font-sans text-[12px] uppercase tracking-[0.18em] text-[#5C6570]"
+                  }
+                ],
+                "rows": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sec-services",
+        "type": "section",
+        "anchorId": "services",
+        "className": "bg-[#F3EEE6] scroll-mt-24",
+        "containerClassName": "relative z-10 mx-auto max-w-[1280px] px-5 lg:px-8 pb-8 md:pb-12",
+        "rows": [
+          {
+            "id": "row-svc-intro",
+            "type": "row",
+            "className": "grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12 items-end",
+            "columns": [
+              {
+                "id": "col-svc-h",
+                "type": "column",
+                "className": "lg:col-span-7",
+                "elements": [
+                  {
+                    "id": "el-svc-kicker",
+                    "type": "paragraph",
+                    "text": "The work",
+                    "className": "font-sans text-[11px] uppercase tracking-[0.24em] text-[#2563EB] mb-3"
+                  },
+                  {
+                    "id": "el-svc-h",
+                    "type": "heading",
+                    "tag": "h2",
+                    "text": "Craft across every room that holds water.",
+                    "className": "text-4xl md:text-5xl font-medium leading-[1.1] text-[#14181F]",
+                    "style": {
+                      "fontFamily": "Cormorant Garamond, Georgia, serif"
+                    }
+                  }
+                ],
+                "rows": []
+              },
+              {
+                "id": "col-svc-p",
+                "type": "column",
+                "className": "lg:col-span-5",
+                "elements": [
+                  {
+                    "id": "el-svc-p",
+                    "type": "paragraph",
+                    "text": "Leak detection, drains, water heaters, fixtures, and full repipes — for residences and considered commercial spaces in Travis and Williamson counties.",
+                    "className": "font-sans text-[16px] leading-relaxed text-[#5C6570]"
+                  }
+                ],
+                "rows": []
+              }
+            ]
+          },
+          {
+            "id": "row-svc-grid",
+            "type": "row",
+            "className": "grid grid-cols-1 md:grid-cols-3 gap-5",
+            "columns": [
+              {
+                "id": "col-svc-0",
+                "type": "column",
+                "className": "relative overflow-hidden rounded-[28px] min-h-[420px] group",
+                "elements": [
+                  {
+                    "id": "el-svc-img-0",
+                    "type": "image",
+                    "src": "https://images.unsplash.com/photo-1556912173-46c336c7fd55?auto=format&fit=crop&w=1400&q=80",
+                    "alt": "Kitchens & fixtures",
+                    "className": "absolute inset-0 h-full w-full object-cover"
+                  },
+                  {
+                    "id": "el-svc-scrim-0",
+                    "type": "paragraph",
+                    "text": " ",
+                    "className": "pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
+                  },
+                  {
+                    "id": "el-svc-t-0",
+                    "type": "heading",
+                    "tag": "h3",
+                    "text": "Kitchens &\nfixtures",
+                    "className": "relative z-10 mt-[240px] px-8 text-3xl font-medium text-white whitespace-pre-line leading-[1.1]",
+                    "style": {
+                      "fontFamily": "Cormorant Garamond, Georgia, serif"
+                    }
+                  },
+                  {
+                    "id": "el-svc-c-0",
+                    "type": "paragraph",
+                    "text": "Faucets, filtration, disposals, and remodel rough-in.",
+                    "className": "relative z-10 px-8 pb-8 pt-3 font-sans text-[14px] text-white/75"
+                  }
+                ],
+                "rows": []
+              },
+              {
+                "id": "col-svc-1",
+                "type": "column",
+                "className": "relative overflow-hidden rounded-[28px] min-h-[420px] group",
+                "elements": [
+                  {
+                    "id": "el-svc-img-1",
+                    "type": "image",
+                    "src": "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1400&q=80",
+                    "alt": "Bath & wet rooms",
+                    "className": "absolute inset-0 h-full w-full object-cover"
+                  },
+                  {
+                    "id": "el-svc-scrim-1",
+                    "type": "paragraph",
+                    "text": " ",
+                    "className": "pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
+                  },
+                  {
+                    "id": "el-svc-t-1",
+                    "type": "heading",
+                    "tag": "h3",
+                    "text": "Bath &\nwet rooms",
+                    "className": "relative z-10 mt-[240px] px-8 text-3xl font-medium text-white whitespace-pre-line leading-[1.1]",
+                    "style": {
+                      "fontFamily": "Cormorant Garamond, Georgia, serif"
+                    }
+                  },
+                  {
+                    "id": "el-svc-c-1",
+                    "type": "paragraph",
+                    "text": "Showers, slab leaks, and quiet, considered finishes.",
+                    "className": "relative z-10 px-8 pb-8 pt-3 font-sans text-[14px] text-white/75"
+                  }
+                ],
+                "rows": []
+              },
+              {
+                "id": "col-svc-2",
+                "type": "column",
+                "className": "relative overflow-hidden rounded-[28px] min-h-[420px] group",
+                "elements": [
+                  {
+                    "id": "el-svc-img-2",
+                    "type": "image",
+                    "src": "https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=1400&q=80",
+                    "alt": "Heat & mains",
+                    "className": "absolute inset-0 h-full w-full object-cover"
+                  },
+                  {
+                    "id": "el-svc-scrim-2",
+                    "type": "paragraph",
+                    "text": " ",
+                    "className": "pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
+                  },
+                  {
+                    "id": "el-svc-t-2",
+                    "type": "heading",
+                    "tag": "h3",
+                    "text": "Heat &\nmains",
+                    "className": "relative z-10 mt-[240px] px-8 text-3xl font-medium text-white whitespace-pre-line leading-[1.1]",
+                    "style": {
+                      "fontFamily": "Cormorant Garamond, Georgia, serif"
+                    }
+                  },
+                  {
+                    "id": "el-svc-c-2",
+                    "type": "paragraph",
+                    "text": "Tank, tankless, sewer camera, and hydro-jetting.",
+                    "className": "relative z-10 px-8 pb-8 pt-3 font-sans text-[14px] text-white/75"
+                  }
+                ],
+                "rows": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sec-about",
+        "type": "section",
+        "anchorId": "about",
+        "className": "bg-[#F3EEE6] scroll-mt-24",
+        "containerClassName": "relative z-10 mx-auto max-w-[1280px] px-5 lg:px-8 py-24 md:py-32",
+        "rows": [
+          {
+            "id": "row-about",
+            "type": "row",
+            "className": "grid grid-cols-1 lg:grid-cols-2 gap-16 items-center",
+            "columns": [
+              {
+                "id": "col-about-img",
+                "type": "column",
+                "className": "relative",
+                "elements": [
+                  {
+                    "id": "el-about-img",
+                    "type": "image",
+                    "src": "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1400&q=80",
+                    "alt": "Flowline technician at work",
+                    "className": "w-full rounded-[32px] object-cover aspect-[4/5] shadow-[0_40px_80px_rgba(14,35,64,0.18)]"
+                  }
+                ],
+                "rows": []
+              },
+              {
+                "id": "col-about-copy",
+                "type": "column",
+                "className": "",
+                "elements": [
+                  {
+                    "id": "el-about-k",
+                    "type": "paragraph",
+                    "text": "The studio",
+                    "className": "font-sans text-[11px] uppercase tracking-[0.24em] text-[#2563EB] mb-4"
+                  },
+                  {
+                    "id": "el-about-h",
+                    "type": "heading",
+                    "tag": "h2",
+                    "text": "A trade house, not a call center.",
+                    "className": "text-4xl md:text-5xl font-medium leading-[1.1] mb-6",
+                    "style": {
+                      "fontFamily": "Cormorant Garamond, Georgia, serif"
+                    }
+                  },
+                  {
+                    "id": "el-about-p",
+                    "type": "paragraph",
+                    "text": "Every Flowline tech is a licensed journeyman. We photograph the work, walk you through options before we open a wall, and stand behind parts and labor in writing.",
+                    "className": "font-sans text-[16px] leading-[1.7] text-[#5C6570] mb-10"
+                  },
+                  {
+                    "id": "el-about-q",
+                    "type": "heading",
+                    "tag": "h3",
+                    "text": "“They treated our 1920 bungalow like it was theirs.”",
+                    "className": "text-2xl md:text-3xl italic leading-snug text-[#0E2340] mb-4",
+                    "style": {
+                      "fontFamily": "Cormorant Garamond, Georgia, serif"
+                    }
+                  },
+                  {
+                    "id": "el-about-attr",
+                    "type": "paragraph",
+                    "text": "— Elena M., Travis Heights",
+                    "className": "font-sans text-[13px] tracking-wide text-[#5C6570]"
+                  }
+                ],
+                "rows": [
+                  {
+                    "id": "row-about-icons",
+                    "type": "row",
+                    "className": "grid grid-cols-3 gap-6 mt-12",
+                    "columns": [
+                      {
+                        "id": "col-ic-0",
+                        "type": "column",
+                        "className": "text-center",
+                        "elements": [
+                          {
+                            "id": "el-ic-0",
+                            "type": "icon",
+                            "name": "ShieldCheck",
+                            "className": "h-7 w-7 mx-auto text-[#2563EB] mb-2"
+                          },
+                          {
+                            "id": "el-ic-l-0",
+                            "type": "paragraph",
+                            "text": "Insured",
+                            "className": "font-sans text-[12px] uppercase tracking-[0.16em] text-[#3D4450]"
+                          }
+                        ],
+                        "rows": []
+                      },
+                      {
+                        "id": "col-ic-1",
+                        "type": "column",
+                        "className": "text-center",
+                        "elements": [
+                          {
+                            "id": "el-ic-1",
+                            "type": "icon",
+                            "name": "BadgeCheck",
+                            "className": "h-7 w-7 mx-auto text-[#2563EB] mb-2"
+                          },
+                          {
+                            "id": "el-ic-l-1",
+                            "type": "paragraph",
+                            "text": "Licensed",
+                            "className": "font-sans text-[12px] uppercase tracking-[0.16em] text-[#3D4450]"
+                          }
+                        ],
+                        "rows": []
+                      },
+                      {
+                        "id": "col-ic-2",
+                        "type": "column",
+                        "className": "text-center",
+                        "elements": [
+                          {
+                            "id": "el-ic-2",
+                            "type": "icon",
+                            "name": "Clock",
+                            "className": "h-7 w-7 mx-auto text-[#2563EB] mb-2"
+                          },
+                          {
+                            "id": "el-ic-l-2",
+                            "type": "paragraph",
+                            "text": "On time",
+                            "className": "font-sans text-[12px] uppercase tracking-[0.16em] text-[#3D4450]"
+                          }
+                        ],
+                        "rows": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sec-map",
+        "type": "section",
+        "anchorId": "map",
+        "className": "bg-[#EBE4D8]",
+        "containerClassName": "relative z-10 mx-auto max-w-[1280px] px-5 lg:px-8 py-24",
+        "rows": [
+          {
+            "id": "row-map-h",
+            "type": "row",
+            "className": "max-w-2xl mx-auto text-center mb-12",
+            "columns": [
+              {
+                "id": "col-map-h",
+                "type": "column",
+                "className": "",
+                "elements": [
+                  {
+                    "id": "el-map-k",
+                    "type": "paragraph",
+                    "text": "Service area",
+                    "className": "font-sans text-[11px] uppercase tracking-[0.24em] text-[#2563EB] mb-3"
+                  },
+                  {
+                    "id": "el-map-h",
+                    "type": "heading",
+                    "tag": "h2",
+                    "text": "Greater Austin — find us on the map.",
+                    "className": "text-4xl md:text-5xl font-medium",
+                    "style": {
+                      "fontFamily": "Cormorant Garamond, Georgia, serif"
+                    }
+                  }
+                ],
+                "rows": []
+              }
+            ]
+          },
+          {
+            "id": "row-map",
+            "type": "row",
+            "className": "",
+            "columns": [
+              {
+                "id": "col-map",
+                "type": "column",
+                "className": "rounded-[28px] overflow-hidden shadow-[0_40px_80px_rgba(14,35,64,0.12)] ring-1 ring-[#E4DDD0]",
+                "elements": [
+                  {
+                    "id": "el-map-embed",
+                    "type": "map",
+                    "query": "South Congress Avenue, Austin, TX 78704",
+                    "title": "Flowline Plumbing — Austin service area",
+                    "className": "w-full min-h-[420px] border-0"
+                  }
+                ],
+                "rows": [
+                  {
+                    "id": "row-map-link",
+                    "type": "row",
+                    "className": "flex items-center justify-center gap-2 bg-[#FFFcf7] py-4",
+                    "layoutMode": "flex",
+                    "columns": [
+                      {
+                        "id": "col-map-icon",
+                        "type": "column",
+                        "className": "shrink-0",
+                        "elements": [
+                          {
+                            "id": "el-map-pin",
+                            "type": "icon",
+                            "name": "MapPin",
+                            "className": "h-5 w-5 text-[#2563EB]"
+                          }
+                        ],
+                        "rows": []
+                      },
+                      {
+                        "id": "col-map-btn",
+                        "type": "column",
+                        "className": "",
+                        "elements": [
+                          {
+                            "id": "el-map-open",
+                            "type": "button",
+                            "label": "Open in Google Maps",
+                            "href": "https://www.google.com/maps/search/?api=1&query=South+Congress+Avenue,+Austin,+TX+78704",
+                            "className": "inline-flex items-center gap-2 font-sans text-[14px] font-semibold text-[#2563EB] hover:text-[#1D4ED8] transition-colors"
+                          }
+                        ],
+                        "rows": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sec-reviews",
+        "type": "section",
+        "anchorId": "reviews",
+        "className": "bg-[#F3EEE6] scroll-mt-24",
+        "containerClassName": "relative z-10 mx-auto max-w-[1280px] px-5 lg:px-8 py-24 md:py-28",
+        "rows": [
+          {
+            "id": "row-rev-h",
+            "type": "row",
+            "className": "mb-14",
+            "columns": [
+              {
+                "id": "col-rev-h",
+                "type": "column",
+                "className": "",
+                "elements": [
+                  {
+                    "id": "el-rev-k",
+                    "type": "paragraph",
+                    "text": "Neighbors",
+                    "className": "font-sans text-[11px] uppercase tracking-[0.24em] text-[#2563EB] mb-3"
+                  },
+                  {
+                    "id": "el-rev-h",
+                    "type": "heading",
+                    "tag": "h2",
+                    "text": "Words from the rooms we’ve been in.",
+                    "className": "text-4xl md:text-5xl font-medium max-w-2xl",
+                    "style": {
+                      "fontFamily": "Cormorant Garamond, Georgia, serif"
+                    }
+                  }
+                ],
+                "rows": []
+              }
+            ]
+          },
+          {
+            "id": "row-rev",
+            "type": "row",
+            "className": "grid grid-cols-1 md:grid-cols-3 gap-6",
+            "columns": [
+              {
+                "id": "col-rev-0",
+                "type": "column",
+                "className": "bg-[#FFFcf7] rounded-[24px] p-8 md:p-10 ring-1 ring-[#E4DDD0]",
+                "elements": [
+                  {
+                    "id": "el-stars-0",
+                    "type": "icon",
+                    "name": "Star",
+                    "repeat": 5,
+                    "filled": true,
+                    "className": "h-4 w-4 text-[#C4A035] mb-6"
+                  },
+                  {
+                    "id": "el-q-0",
+                    "type": "paragraph",
+                    "text": "Showed up in twenty minutes on a Sunday. The kitchen was a lake. They were calm, precise, gone before dinner.",
+                    "className": "font-medium text-xl leading-snug text-[#14181F] mb-8",
+                    "style": {
+                      "fontFamily": "Cormorant Garamond, Georgia, serif",
+                      "fontStyle": "italic"
+                    }
+                  },
+                  {
+                    "id": "el-n-0",
+                    "type": "paragraph",
+                    "text": "James K.  ·  Barton Hills",
+                    "className": "font-sans text-[12px] uppercase tracking-[0.16em] text-[#5C6570]"
+                  }
+                ],
+                "rows": []
+              },
+              {
+                "id": "col-rev-1",
+                "type": "column",
+                "className": "bg-[#FFFcf7] rounded-[24px] p-8 md:p-10 ring-1 ring-[#E4DDD0]",
+                "elements": [
+                  {
+                    "id": "el-stars-1",
+                    "type": "icon",
+                    "name": "Star",
+                    "repeat": 5,
+                    "filled": true,
+                    "className": "h-4 w-4 text-[#C4A035] mb-6"
+                  },
+                  {
+                    "id": "el-q-1",
+                    "type": "paragraph",
+                    "text": "Quoted two options, no pressure. The tankless looks like it belongs in a gallery, not a closet.",
+                    "className": "font-medium text-xl leading-snug text-[#14181F] mb-8",
+                    "style": {
+                      "fontFamily": "Cormorant Garamond, Georgia, serif",
+                      "fontStyle": "italic"
+                    }
+                  },
+                  {
+                    "id": "el-n-1",
+                    "type": "paragraph",
+                    "text": "Priya S.  ·  Tarrytown",
+                    "className": "font-sans text-[12px] uppercase tracking-[0.16em] text-[#5C6570]"
+                  }
+                ],
+                "rows": []
+              },
+              {
+                "id": "col-rev-2",
+                "type": "column",
+                "className": "bg-[#FFFcf7] rounded-[24px] p-8 md:p-10 ring-1 ring-[#E4DDD0]",
+                "elements": [
+                  {
+                    "id": "el-stars-2",
+                    "type": "icon",
+                    "name": "Star",
+                    "repeat": 5,
+                    "filled": true,
+                    "className": "h-4 w-4 text-[#C4A035] mb-6"
+                  },
+                  {
+                    "id": "el-q-2",
+                    "type": "paragraph",
+                    "text": "Our property manager only calls Flowline now. Photos, invoices, and the work actually lasts.",
+                    "className": "font-medium text-xl leading-snug text-[#14181F] mb-8",
+                    "style": {
+                      "fontFamily": "Cormorant Garamond, Georgia, serif",
+                      "fontStyle": "italic"
+                    }
+                  },
+                  {
+                    "id": "el-n-2",
+                    "type": "paragraph",
+                    "text": "Marcus T.  ·  East Austin",
+                    "className": "font-sans text-[12px] uppercase tracking-[0.16em] text-[#5C6570]"
+                  }
+                ],
+                "rows": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sec-cta",
+        "type": "section",
+        "className": "bg-[#0E2340]",
+        "containerClassName": "relative z-10 mx-auto max-w-[880px] px-5 lg:px-8 py-24 md:py-28",
+        "rows": [
+          {
+            "id": "row-cta",
+            "type": "row",
+            "className": "",
+            "columns": [
+              {
+                "id": "col-cta",
+                "type": "column",
+                "className": "bg-[#FFFcf7] rounded-[32px] p-8 md:p-14 shadow-[0_40px_100px_rgba(0,0,0,0.35)]",
+                "elements": [
+                  {
+                    "id": "el-cta-k",
+                    "type": "paragraph",
+                    "text": "Book a visit",
+                    "className": "font-sans text-center text-[11px] uppercase tracking-[0.24em] text-[#2563EB] mb-3"
+                  },
+                  {
+                    "id": "el-cta-h",
+                    "type": "heading",
+                    "tag": "h2",
+                    "text": "Tell us what’s happening.",
+                    "className": "text-center text-4xl md:text-5xl font-medium mb-3",
+                    "style": {
+                      "fontFamily": "Cormorant Garamond, Georgia, serif"
+                    }
+                  },
+                  {
+                    "id": "el-cta-p",
+                    "type": "paragraph",
+                    "text": "A dispatcher replies within the hour on weekdays. Flooding? Call the emergency line first.",
+                    "className": "font-sans text-center text-[15px] text-[#5C6570] mb-10"
+                  },
+                  {
+                    "id": "el-form",
+                    "type": "form",
+                    "formId": "67e03d69-7d9d-4bf9-b7d8-09636efe7e07",
+                    "headline": "",
+                    "subheadline": "",
+                    "submitLabel": "Request Service",
+                    "successMessage": "Received — a dispatcher will reach you shortly.",
+                    "className": "",
+                    "formClassName": "space-y-4",
+                    "labelClassName": "font-sans text-[12px] font-medium uppercase tracking-[0.14em] text-[#3D4450]",
+                    "inputClassName": "w-full rounded-2xl border border-[#E4DDD0] bg-white px-4 py-3.5 font-sans text-[#14181F] focus:ring-2 focus:ring-[#2563EB]/30 focus:border-[#2563EB]",
+                    "submitClassName": "w-full mt-2 rounded-full bg-[#2563EB] py-4 font-sans text-[14px] font-semibold text-white hover:bg-[#1D4ED8] transition-colors"
+                  }
+                ],
+                "rows": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

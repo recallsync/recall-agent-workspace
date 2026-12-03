@@ -25,7 +25,9 @@ FunnelForm (business-scoped)   ← fields + layout; unique name per business
 | **Funnel form** | Contact / request service — submissions create or enrich **leads** |
 | **Global header/footer** | Shared nav and CTA; update once, visible on all pages |
 
-**Draft vs live:** You edit the **draft** (`document` / `blocks`). **Publish** copies draft → live snapshot. Changing a **global** header/footer does **not** require republishing every page — globals resolve on each request.
+**Draft vs live:** You edit the **draft** (`document` / `blocks`). **Publish** copies draft → live snapshot and refreshes the site’s compiled Tailwind CSS. **Globals** (header/footer) resolve on each request for content; if you change **Tailwind classes** on a global, publish **one** page on that site so staging/deploy CSS matches (see [globals.md](./globals.md)).
+
+**Tailwind:** Any valid utility on `className` in page or global JSON — no registry step. Details: [page-document.md](./page-document.md).
 
 ## Documentation map
 

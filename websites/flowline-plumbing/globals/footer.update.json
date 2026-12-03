@@ -1,0 +1,106 @@
+{
+  "name": "Flowline Footer",
+  "section": {
+    "id": "sec-footer",
+    "type": "section",
+    "className": "bg-[#0E2340] text-[#C9D0D8]",
+    "containerClassName": "relative z-10 mx-auto max-w-[1280px] px-5 lg:px-8",
+    "rows": [
+      {
+        "id": "row-footer-top",
+        "type": "row",
+        "className": "grid grid-cols-1 lg:grid-cols-12 gap-12 py-20",
+        "columns": [
+          {
+            "id": "col-foot-brand",
+            "type": "column",
+            "className": "lg:col-span-6",
+            "elements": [
+              {
+                "id": "el-foot-word",
+                "type": "heading",
+                "tag": "h3",
+                "text": "Quiet pipes. Beautiful rooms. On time.",
+                "className": "text-4xl md:text-5xl font-medium text-white leading-[1.15] max-w-xl mb-6",
+                "style": { "fontFamily": "Cormorant Garamond, Georgia, serif" }
+              },
+              {
+                "id": "el-foot-desc",
+                "type": "paragraph",
+                "text": "Licensed residential & light commercial plumbing across Greater Austin. Emergency crews overnight.",
+                "className": "text-[15px] leading-relaxed text-[#9AA3AE] max-w-md"
+              }
+            ]
+          },
+          {
+            "id": "col-foot-meta",
+            "type": "column",
+            "className": "lg:col-span-3",
+            "elements": [
+              {
+                "id": "el-foot-h-hours",
+                "type": "paragraph",
+                "text": "Atelier hours",
+                "className": "text-[11px] uppercase tracking-[0.22em] text-[#7EB0FF] mb-4"
+              },
+              {
+                "id": "el-foot-hours",
+                "type": "paragraph",
+                "text": "Monday–Saturday\n7:00am – 7:00pm\n\nEmergency line\nOpen 24 hours",
+                "className": "text-[15px] whitespace-pre-line leading-relaxed"
+              }
+            ]
+          },
+          {
+            "id": "col-foot-cta",
+            "type": "column",
+            "className": "lg:col-span-3",
+            "elements": [
+              {
+                "id": "el-foot-h-cta",
+                "type": "paragraph",
+                "text": "Dispatch",
+                "className": "text-[11px] uppercase tracking-[0.22em] text-[#7EB0FF] mb-4"
+              },
+              {
+                "id": "el-foot-phone",
+                "type": "heading",
+                "tag": "h4",
+                "text": "512-555-0100",
+                "className": "text-2xl text-white mb-6",
+                "style": { "fontFamily": "Cormorant Garamond, Georgia, serif" }
+              },
+              {
+                "id": "el-foot-btn",
+                "type": "button",
+                "label": "Request Service",
+                "href": "/contact",
+                "className": "inline-flex rounded-full bg-white px-6 py-3 text-[13px] font-semibold text-[#0E2340] hover:bg-[#F3EEE6] transition-colors"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "row-footer-copy",
+        "type": "row",
+        "className": "border-t border-white/10 py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-3",
+        "columns": [
+          {
+            "id": "col-copy",
+            "type": "column",
+            "className": "w-full",
+            "elements": [
+              {
+                "id": "el-copy",
+                "type": "paragraph",
+                "text": "© Flowline Plumbing Co.  ·  Texas M-48291  ·  Austin",
+                "className": "text-[12px] text-[#7A8490]"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

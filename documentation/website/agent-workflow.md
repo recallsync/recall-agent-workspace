@@ -11,7 +11,7 @@ Runbook for creating or editing **websites, pages, forms, and globals** in this 
 3. **Merge, then push the full body** — `funnel page update` expects a complete `document`/`blocks` when you pass JSON in `--file` (do not send partial sections unless you merged with the latest get).
 4. **Canonical links** in page JSON: `/about`, `/contact` — never `/sites/w/{websiteId}/…`.
 5. **Forms** — field definitions live on **FunnelForm**; page elements only store `formId` + optional copy overrides.
-6. **Globals** — header/footer edits use `website global update`; page republish is **not** required for global-only changes.
+6. **Globals** — header/footer edits use `website global update`. **Copy/nav/structure** goes live without republishing every page. If you **add or change Tailwind classes** on the global, run `funnel page publish` on **any one** page on that site so compiled CSS updates (see [globals.md](./globals.md)).
 7. **Publish** only when the human asked (or demo requires a live URL).
 
 ---
@@ -87,7 +87,7 @@ If the new page should appear in nav, update the **header global** `navMenu` lin
 3. Edit `section` JSON in file.
 4. `website global update <websiteId> <globalId> --file global.json`
 
-No page publish needed for global-only nav/footer changes.
+After a global **class** change, publish at least one page on the site for live CSS (not required for text/link-only global edits).
 
 ---
 
@@ -96,7 +96,8 @@ No page publish needed for global-only nav/footer changes.
 | Change | Page publish needed? |
 |--------|----------------------|
 | Page body, slug, meta | Yes (`funnel page publish`) |
-| Header/footer global only | No |
+| Header/footer global — copy, links, nav labels | No (globals resolve live) |
+| Header/footer global — new/changed Tailwind `className` | Yes — **one** `funnel page publish` on that website (rebuilds site CSS) |
 | Form fields (`funnel form update`) | No — live pages pick up form entity; page must already be published with a `form` element |
 
 Whole-site publish: run `publish` on each page that has unpublished changes (no single CLI “publish all” today — use dashboard or loop in a script the human approves).
@@ -124,3 +125,4 @@ Whole-site publish: run `publish` on each page that has unpublished changes (no 
 - [ ] `formId` points at an **active** form  
 - [ ] Ids saved under `websites/<slug>/`  
 - [ ] Published only when requested  
+- [ ] Global **Tailwind class** edits → at least one `funnel page publish` on that website  

@@ -1,0 +1,61 @@
+{
+  "name": "Flowline Header",
+  "kind": "HEADER",
+  "section": {
+    "id": "sec-header",
+    "type": "section",
+    "className": "sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-md",
+    "rows": [
+      {
+        "id": "row-header",
+        "type": "row",
+        "layoutMode": "flex",
+        "className": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4",
+        "columns": [
+          {
+            "id": "col-logo",
+            "type": "column",
+            "className": "shrink-0",
+            "elements": [
+              {
+                "id": "el-logo",
+                "type": "heading",
+                "tag": "h2",
+                "text": "Flowline Plumbing",
+                "className": "text-xl font-bold tracking-tight text-slate-900"
+              },
+              {
+                "id": "el-tagline",
+                "type": "paragraph",
+                "text": "Austin · Licensed & insured",
+                "className": "text-xs font-medium uppercase tracking-widest text-sky-600"
+              }
+            ]
+          },
+          {
+            "id": "col-nav",
+            "type": "column",
+            "className": "flex-1 flex justify-end",
+            "elements": [
+              {
+                "id": "el-nav",
+                "type": "navMenu",
+                "links": [
+                  { "label": "Home", "href": "/" },
+                  { "label": "Services", "href": "/#services" },
+                  { "label": "Why us", "href": "/#why" },
+                  { "label": "Contact", "href": "/contact" }
+                ],
+                "linkClassName": "text-sm font-semibold text-slate-600 hover:text-sky-600 transition-colors",
+                "ctaLabel": "512-555-0100",
+                "ctaHref": "tel:+15125550100",
+                "ctaClassName": "inline-flex items-center rounded-full bg-sky-600 px-4 py-2 text-sm font-bold text-white shadow-lg shadow-sky-600/30 hover:bg-sky-500 transition-colors",
+                "className": "w-full"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -83,7 +83,13 @@ Example file:
 
 **Nav menus:** use a `navMenu` element inside the header section. Use **canonical** link hrefs (`/`, `/contact`) — see [page-document.md](./page-document.md).
 
-After a global-only change, **live** pages show the new header/footer without republishing each page. Republish pages only if **page drafts** also changed.
+**Content vs styling**
+
+- **Structure/copy** in a global updates on every page immediately — globals resolve at render time; you do not need to republish each page body.
+- **New or changed Tailwind `className` values** on the global (nav classes, section layout, etc.) need a **compiled CSS refresh**: run `funnel page publish` on **any one** published page on that website (or publish every page that has draft changes). That rebuilds the single site CSS artifact used on staging and deploy.
+- If you only changed **text or links** and did not add/change class tokens, page publish is optional for styling.
+
+Republish individual pages when **page drafts** (body, slug, meta) changed.
 
 ---
 
@@ -113,3 +119,4 @@ Pages may still use `globalSectionRef` in the body for mid-page shared bands —
 - [ ] Nav links use `/path` not `/sites/w/…`  
 - [ ] New top-level page added → update header `navMenu` if it should appear in nav  
 - [ ] Spot-check via `funnel page get` on one page + human preview URL  
+- [ ] After **class** changes on the global → `funnel page publish` on any page on the site  

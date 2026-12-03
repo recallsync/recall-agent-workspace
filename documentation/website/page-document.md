@@ -44,6 +44,18 @@ Each element needs a unique string **`id`**.
 
 ---
 
+## Tailwind classes (no registry)
+
+Put utilities on any `className` field (page, section, row, column, element; form `headlineClassName`, `inputClassName`, etc.; nav `linkClassName` / `ctaClassName`).
+
+- Any valid Tailwind token works — including arbitrary values (`bg-[#…]`), responsive/hover variants, and utilities you have not used elsewhere on the site.
+- You do **not** register classes in the platform repo or ask for a safelist update.
+- **Publish** (`funnel page publish` on at least one page on the site) so live/staging/Vercel get an updated compiled CSS artifact.
+- Prefer **`style` / `responsiveStyle`** when you need exact px/hex without Tailwind, or for typography that is easier to express inline.
+- **Not compiled:** classes assigned only at runtime in embed JavaScript; raw `<style>` blocks inside `agentBlock` embed HTML.
+
+---
+
 ## Link rules (critical)
 
 Store **site-canonical** paths in `button.href` and `navMenu` links:

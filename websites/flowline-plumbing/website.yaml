@@ -1,0 +1,9 @@
+id: 214dd2b6-5331-42db-aab2-e15c487c66a2
+slug: flowline-plumbing
+name: Flowline Plumbing Co.
+headerGlobalId: 414fd64a-7459-43a6-a6b9-e406db995d00
+footerGlobalId: fe7d4de2-7077-4af7-95a7-678e1bf435df
+homePageId: 805069bb-bb04-498a-9e55-2c9554af640d
+contactPageId: b1785711-9fd7-451f-804b-23484bc8c6eb
+contactFormId: 67e03d69-7d9d-4bf9-b7d8-09636efe7e07
+statusNote: Pages DRAFT until publish succeeds (CLI publish hit tailwind preflight ENOENT on host — use dashboard Publish or platform fix).

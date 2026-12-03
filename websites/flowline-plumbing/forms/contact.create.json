@@ -1,0 +1,58 @@
+{
+  "name": "Flowline Website Contact",
+  "isActive": true,
+  "fields": [
+    {
+      "key": "name",
+      "label": "Full name",
+      "type": "TEXT",
+      "required": true,
+      "placeholder": "Jane Smith"
+    },
+    {
+      "key": "email",
+      "label": "Email",
+      "type": "EMAIL",
+      "required": true,
+      "placeholder": "you@example.com"
+    },
+    {
+      "key": "phone",
+      "label": "Phone",
+      "type": "PHONE",
+      "required": true,
+      "placeholder": "(512) 555-0100"
+    },
+    {
+      "key": "zip",
+      "label": "ZIP code",
+      "type": "TEXT",
+      "required": true,
+      "placeholder": "78701"
+    },
+    {
+      "key": "message",
+      "label": "What do you need help with?",
+      "type": "TEXTAREA",
+      "required": true,
+      "placeholder": "Leak, drain backup, water heater, emergency…"
+    }
+  ],
+  "layout": {
+    "version": 1,
+    "rows": [
+      {
+        "id": "row-name-email",
+        "columns": [{ "fieldKey": "name" }, { "fieldKey": "email" }]
+      },
+      {
+        "id": "row-phone-zip",
+        "columns": [{ "fieldKey": "phone" }, { "fieldKey": "zip" }]
+      },
+      {
+        "id": "row-message",
+        "columns": [{ "fieldKey": "message", "fullWidth": true }]
+      }
+    ]
+  }
+}

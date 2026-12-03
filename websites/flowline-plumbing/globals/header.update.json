@@ -1,0 +1,63 @@
+{
+  "name": "Flowline Header",
+  "section": {
+    "id": "sec-header",
+    "type": "section",
+    "className": "sticky top-0 z-50 bg-[#F3EEE6]/80 backdrop-blur-xl border-b border-[#E4DDD0]",
+    "containerClassName": "relative z-10 mx-auto max-w-[1280px] px-5 lg:px-8",
+    "rows": [
+      {
+        "id": "row-header",
+        "type": "row",
+        "layoutMode": "flex",
+        "className": "flex items-center justify-between gap-6 py-3.5",
+        "columns": [
+          {
+            "id": "col-logo",
+            "type": "column",
+            "className": "shrink-0 flex items-center gap-3",
+            "elements": [
+              {
+                "id": "el-logo-mark",
+                "type": "icon",
+                "name": "Droplets",
+                "className": "h-8 w-8 text-[#2563EB]"
+              },
+              {
+                "id": "el-logo",
+                "type": "heading",
+                "tag": "h2",
+                "text": "Flowline",
+                "className": "text-[1.35rem] font-medium tracking-tight text-[#14181F]",
+                "style": { "fontFamily": "Cormorant Garamond, Georgia, serif" }
+              }
+            ]
+          },
+          {
+            "id": "col-nav",
+            "type": "column",
+            "className": "flex-1 flex justify-end min-w-0",
+            "elements": [
+              {
+                "id": "el-nav",
+                "type": "navMenu",
+                "links": [
+                  { "label": "Work", "href": "/#services" },
+                  { "label": "Studio", "href": "/#about" },
+                  { "label": "Reviews", "href": "/#reviews" },
+                  { "label": "Map", "href": "/#map" },
+                  { "label": "Visit", "href": "/contact" }
+                ],
+                "linkClassName": "text-[13px] font-medium tracking-wide text-[#3D4450] hover:text-[#14181F] transition-colors",
+                "ctaLabel": "Request Service",
+                "ctaHref": "/contact",
+                "ctaClassName": "inline-flex items-center rounded-full bg-[#2563EB] px-5 py-2.5 text-[13px] font-semibold text-white shadow-[0_8px_24px_rgba(37,99,235,0.28)] hover:bg-[#1D4ED8] transition-colors",
+                "className": "w-full"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

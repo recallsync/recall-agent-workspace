@@ -1,0 +1,99 @@
+{
+  "name": "Flowline Footer",
+  "kind": "FOOTER",
+  "section": {
+    "id": "sec-footer",
+    "type": "section",
+    "className": "bg-slate-950 text-slate-300",
+    "rows": [
+      {
+        "id": "row-footer-main",
+        "type": "row",
+        "className": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 md:grid-cols-3 gap-10",
+        "columns": [
+          {
+            "id": "col-foot-brand",
+            "type": "column",
+            "className": "",
+            "elements": [
+              {
+                "id": "el-foot-title",
+                "type": "heading",
+                "tag": "h3",
+                "text": "Flowline Plumbing Co.",
+                "className": "text-lg font-bold text-white mb-3"
+              },
+              {
+                "id": "el-foot-desc",
+                "type": "paragraph",
+                "text": "Residential and commercial plumbing across Greater Austin. Upfront dispatch, licensed techs, and 24/7 emergency response.",
+                "className": "text-sm text-slate-400 leading-relaxed"
+              }
+            ]
+          },
+          {
+            "id": "col-foot-hours",
+            "type": "column",
+            "className": "",
+            "elements": [
+              {
+                "id": "el-foot-h",
+                "type": "heading",
+                "tag": "h4",
+                "text": "Hours",
+                "className": "text-sm font-semibold uppercase tracking-wider text-sky-400 mb-3"
+              },
+              {
+                "id": "el-foot-hours-p",
+                "type": "paragraph",
+                "text": "Mon–Sat 7am–7pm\nEmergency line 24/7",
+                "className": "text-sm whitespace-pre-line text-slate-400"
+              }
+            ]
+          },
+          {
+            "id": "col-foot-cta",
+            "type": "column",
+            "className": "",
+            "elements": [
+              {
+                "id": "el-foot-cta-h",
+                "type": "heading",
+                "tag": "h4",
+                "text": "Get help fast",
+                "className": "text-sm font-semibold uppercase tracking-wider text-sky-400 mb-3"
+              },
+              {
+                "id": "el-btn-contact",
+                "type": "button",
+                "label": "Request service",
+                "href": "/contact",
+                "className": "inline-flex rounded-full bg-sky-500 px-6 py-3 text-sm font-bold text-white hover:bg-sky-400 transition-colors"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "row-footer-copy",
+        "type": "row",
+        "className": "border-t border-slate-800 max-w-7xl mx-auto px-4 py-6",
+        "columns": [
+          {
+            "id": "col-copy",
+            "type": "column",
+            "className": "w-full text-center",
+            "elements": [
+              {
+                "id": "el-copy",
+                "type": "paragraph",
+                "text": "© Flowline Plumbing Co. · TX license #M-48291 · Demo site powered by RecallSync",
+                "className": "text-xs text-slate-500"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
