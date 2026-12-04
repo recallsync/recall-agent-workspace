@@ -36,9 +36,24 @@ Any node **name** (or trigger **label**) can be referenced:
 ```text
 {{Wait 1.item.json…}}
 {{Send message 1.item.json…}}
+{{Customer replied.item.json.reply.message}}
 ```
 
-Resolution is case-insensitive on node display names. Prefer stable `name` fields when building flows in JSON.
+Resolution is case-insensitive on **effective display names** (`name` if set, otherwise the type default such as “Customer replied” for `customerReplied`).
+
+### Unique step names
+
+Every node (including the trigger) must have a **unique** effective name after trim and case fold. Otherwise `{{Step name.item.json…}}` is ambiguous (last match wins in the index).
+
+| Automation status | Duplicate names |
+|-------------------|-----------------|
+| `DRAFT` / `PAUSED` | Save allowed; builder shows a warning |
+| `ACTIVE` | Save blocked until names are unique |
+| Activate | Blocked while duplicates exist |
+
+Rename steps in the builder or use distinct `name` values in JSON before setting `ACTIVE`.
+
+Prefer stable, unique `name` fields when building flows in JSON.
 
 ## Opportunity / task outputs
 
@@ -48,4 +63,5 @@ Downstream nodes may reference CRM step outputs, e.g. opportunity id from an ear
 
 - Do not invent paths — copy patterns from `automation get` on a working automation or from node docs.
 - Escape or keep JSON valid when embedding expressions inside `responseBody` strings.
-- **IF** conditions use a separate condition model — see [nodes/if.md](./nodes/if.md).
+- **IF** conditions use a separate condition model (expression + tag kinds) — see [nodes/if.md](./nodes/if.md).
+- **Customer replied** trigger and branch outputs use `reply.*` — see [triggers/customer-replied.md](./triggers/customer-replied.md) and [nodes/customer-replied.md](./nodes/customer-replied.md).

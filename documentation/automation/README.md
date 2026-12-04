@@ -1,6 +1,6 @@
 # Automations (overview)
 
-**Recall automations** are lead-scoped workflows: a directed graph of **nodes** connected by **edges**. A lead **enrolls** (trigger), steps run in order (with waits and branches), and each step can message, update CRM, log journey, or start another automation.
+**Recall automations** are lead-scoped workflows: a directed graph of **nodes** connected by **edges**. A lead **enrolls** (trigger), steps run in order (with waits and branches), and each step can message, update CRM, log journey, start another automation, or stop other automations for this lead.
 
 This workspace manages automations only via **`recallsync automation`** — see [flow-and-cli.md](./flow-and-cli.md). Node behaviour and dependencies are documented under **[nodes/](./nodes/README.md)**.
 
@@ -20,7 +20,7 @@ Automation (record)
 | Concept | Meaning |
 |---------|---------|
 | **Enrollment** | One lead running through this automation once (worker processes steps) |
-| **Trigger node** | Exactly **one** per flow — how the run starts (`LEAD_ENROLLED` or `WEBHOOK`) |
+| **Trigger node** | Exactly **one** per flow — `LEAD_ENROLLED`, `WEBHOOK`, or `CUSTOMER_REPLIED` |
 | **Runtime flow** | What the executor runs (v1 graph). Dashboard may use canvas v2 internally; CLI/API persists **flow JSON** compatible with create/update. |
 | **Expressions** | `{{lead.firstName}}`, `{{Trigger.item.json.payload...}}`, `{{Wait 1.item.json...}}` — see [flow-and-cli.md](./expressions.md) |
 
@@ -42,6 +42,7 @@ Automation (record)
 | Follow-up SMS | `wait` → `sendMessage` (SMS) |
 | Qualification branch | `if` on lead field or trigger payload |
 | Hand off to sub-flow | `triggerAutomation` |
+| Stop other workflows for this lead | `stopAutomations` |
 | Team alert | `notification` or `slackMessage` — preflight [integrations](../integrations/README.md) |
 | Chat → Qualified stage | Tool + `automation trigger` — see [qualified-handoff](../integrations/qualified-handoff.md) |
 

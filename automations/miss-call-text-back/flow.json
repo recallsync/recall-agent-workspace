@@ -1,0 +1,241 @@
+{
+  "id": "9515472e-8ae1-4862-bff6-e6a3ee49b74d",
+  "name": "MISS CALL TEXT BACK",
+  "description": null,
+  "status": "ACTIVE",
+  "flow": {
+    "edges": [
+      {
+        "id": "e-trigger-1-wait-mx7eatok-zc1j",
+        "type": "step",
+        "source": "trigger-1",
+        "target": "wait-mx7eatok-zc1j",
+        "sourceHandle": null,
+        "targetHandle": "in"
+      },
+      {
+        "id": "e-wait-mx7eatok-zc1j-send-mx7ebaud-skud",
+        "type": "step",
+        "source": "wait-mx7eatok-zc1j",
+        "target": "send-mx7ebaud-skud",
+        "sourceHandle": null,
+        "targetHandle": "in"
+      },
+      {
+        "id": "e-send-mx7ebaud-skud-tags-mx7ecz2d-b31s",
+        "type": "step",
+        "source": "send-mx7ebaud-skud",
+        "target": "tags-mx7ecz2d-b31s",
+        "sourceHandle": null,
+        "targetHandle": "in"
+      },
+      {
+        "id": "e-tags-mx7ecz2d-b31s-opportunity-mx7egick-e36i",
+        "type": "step",
+        "source": "tags-mx7ecz2d-b31s",
+        "target": "opportunity-mx7egick-e36i",
+        "sourceHandle": null,
+        "targetHandle": "in"
+      },
+      {
+        "id": "e-opportunity-mx7egick-e36i-slack-mx7ehi7i-xr8i",
+        "type": "step",
+        "source": "opportunity-mx7egick-e36i",
+        "target": "slack-mx7ehi7i-xr8i",
+        "sourceHandle": null,
+        "targetHandle": "in"
+      },
+      {
+        "id": "e-slack-mx7ehi7i-xr8i-notification-mx7eiok6-cp05",
+        "type": "step",
+        "source": "slack-mx7ehi7i-xr8i",
+        "target": "notification-mx7eiok6-cp05",
+        "sourceHandle": null,
+        "targetHandle": "in"
+      },
+      {
+        "id": "e-notification-mx7eiok6-cp05-wait-mx7hacmz-x33i",
+        "type": "step",
+        "source": "notification-mx7eiok6-cp05",
+        "target": "wait-mx7hacmz-x33i",
+        "sourceHandle": null,
+        "targetHandle": "in"
+      },
+      {
+        "id": "e-wait-mx7hacmz-x33i-customer-replied-mx7hanld-2uhe",
+        "type": "step",
+        "source": "wait-mx7hacmz-x33i",
+        "target": "customer-replied-mx7hanld-2uhe",
+        "sourceHandle": null,
+        "targetHandle": "in"
+      },
+      {
+        "id": "e-customer-replied-mx7hanld-2uhe-trigger-automation-mx7hewy9-ss6d",
+        "type": "step",
+        "source": "customer-replied-mx7hanld-2uhe",
+        "target": "trigger-automation-mx7hewy9-ss6d",
+        "sourceHandle": "true",
+        "targetHandle": "in"
+      },
+      {
+        "id": "e-customer-replied-mx7hanld-2uhe-journey-mx7hfnx4-yg65",
+        "type": "step",
+        "source": "customer-replied-mx7hanld-2uhe",
+        "target": "journey-mx7hfnx4-yg65",
+        "sourceHandle": "false",
+        "targetHandle": "in"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "trigger-1",
+        "name": "Trigger",
+        "type": "trigger",
+        "label": "Lead enrolled",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "triggerType": "WEBHOOK",
+        "responseMode": "IMMEDIATELY"
+      },
+      {
+        "id": "wait-mx7eatok-zc1j",
+        "name": "Wait",
+        "type": "wait",
+        "untilAt": "",
+        "position": {
+          "x": 0,
+          "y": 263.41144901610016
+        },
+        "waitMode": "DURATION",
+        "delayUnit": "MINUTES",
+        "delayAmount": 1,
+        "untilOffsetDirection": "BEFORE"
+      },
+      {
+        "id": "send-mx7ebaud-skud",
+        "name": "Send message",
+        "text": "Hi, sorry we missed your call! Are you calling about a plumbing issue? Briefly tell us what's happening, and we'll get back to you as soon as possible.",
+        "type": "sendMessage",
+        "channel": "SMS",
+        "position": {
+          "x": 0,
+          "y": 531.7924865831842
+        }
+      },
+      {
+        "id": "tags-mx7ecz2d-b31s",
+        "name": "Add tags",
+        "type": "tags",
+        "action": "add",
+        "tagIds": [
+          "053c7b6b-0ae8-4fce-8342-dfbca3c1c94c"
+        ],
+        "position": {
+          "x": 0,
+          "y": 816.7388193202146
+        },
+        "tagNames": "missed-call-text-back"
+      },
+      {
+        "id": "opportunity-mx7egick-e36i",
+        "name": "Create opportunity",
+        "type": "opportunity",
+        "value": "",
+        "action": "create",
+        "source": "MISSED CALL",
+        "stageId": "aba7996a-22bd-46dd-86c1-df9ba0dd1f20",
+        "position": {
+          "x": 0,
+          "y": 1077.7960259983806
+        },
+        "pipelineId": "f0942f15-6678-41a2-93fd-e952d2cf90bc",
+        "description": "",
+        "opportunityId": "",
+        "opportunityName": "{{lead.name}}"
+      },
+      {
+        "id": "slack-mx7ehi7i-xr8i",
+        "name": "Slack message",
+        "text": "NEW MISSED CALL TEXT BACK ENROLLMENT\n---\nPHONE: {{lead.phone}}",
+        "type": "slackMessage",
+        "position": {
+          "x": 0,
+          "y": 1380.9600871733
+        },
+        "channelId": "C0CNUANAXS8",
+        "channelName": "leads"
+      },
+      {
+        "id": "notification-mx7eiok6-cp05",
+        "to": "shubham.fusionsync@gmail.com",
+        "body": "Hi Mark,\nYou have a new missed call from 9992199921\nWe have started the miss call text back sequence for this lead. \n\nhttps://app.recallsync.com/dashboard/conversation?leadId={{lead.leadId}}",
+        "from": "",
+        "name": "Notification",
+        "type": "notification",
+        "channel": "EMAIL",
+        "subject": "New Enquiry Call Missed",
+        "position": {
+          "x": 0,
+          "y": 1675.351886994729
+        },
+        "bodyValues": [],
+        "headerText": "",
+        "templateId": "",
+        "buttonValues": [],
+        "emailDelivery": "EMAIL_INTEGRATION"
+      },
+      {
+        "id": "wait-mx7hacmz-x33i",
+        "name": "Wait_2",
+        "type": "wait",
+        "untilAt": "",
+        "position": {
+          "x": 0,
+          "y": 1953.616211793856
+        },
+        "waitMode": "DURATION",
+        "delayUnit": "HOURS",
+        "delayAmount": 1,
+        "untilOffsetDirection": "BEFORE"
+      },
+      {
+        "id": "customer-replied-mx7hanld-2uhe",
+        "name": "Customer replied",
+        "type": "customerReplied",
+        "position": {
+          "x": -9.618387812113156,
+          "y": 2201.823074680129
+        },
+        "customerRepliedFilters": []
+      },
+      {
+        "id": "trigger-automation-mx7hewy9-ss6d",
+        "name": "Trigger automation",
+        "type": "triggerAutomation",
+        "position": {
+          "x": -125.03904155747128,
+          "y": 2460.8506238550294
+        },
+        "payloadFields": [],
+        "targetAutomationId": "fcfd5be2-2ea7-4af7-ab63-022f061dd36a",
+        "targetAutomationName": "MCTB Sequence"
+      },
+      {
+        "id": "journey-mx7hfnx4-yg65",
+        "name": "Journey",
+        "text": "Miss Call Text Back Automation Ended\nReason: Customer Replied",
+        "type": "journey",
+        "position": {
+          "x": 233.24590444374456,
+          "y": 2451.2322360429166
+        }
+      }
+    ],
+    "version": 2,
+    "entryNodeId": "trigger-1"
+  },
+  "primaryAgentId": "b73f85f7-174e-44e1-9ad5-9b0e5f15e9bf",
+  "webhookPath": "/api/webhook/automation/9515472e-8ae1-4862-bff6-e6a3ee49b74d"
+}

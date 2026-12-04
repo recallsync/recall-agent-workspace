@@ -41,6 +41,15 @@ automations:
   leadQualified:
     slug: lead-qualified
     id: 4a572631-e926-4ec8-b883-e0bb562d2014
+  missCallTextBack:
+    slug: miss-call-text-back
+    id: 9515472e-8ae1-4862-bff6-e6a3ee49b74d
+  mctbSequence:
+    slug: mctb-sequence
+    id: fcfd5be2-2ea7-4af7-ab63-022f061dd36a
+  customerRepliedMctb:
+    slug: customer-replied-mctb
+    id: 706b29e0-3b06-427f-a514-25a5a54fd108
 
 integrations:
   emailDelivery: EMAIL_INTEGRATION

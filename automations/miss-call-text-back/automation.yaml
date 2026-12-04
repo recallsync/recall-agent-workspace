@@ -1,0 +1,10 @@
+id: 9515472e-8ae1-4862-bff6-e6a3ee49b74d
+slug: miss-call-text-back
+name: MISS CALL TEXT BACK
+status: ACTIVE
+primaryAgentId: b73f85f7-174e-44e1-9ad5-9b0e5f15e9bf
+description: 
+webhookPath: /api/webhook/automation/9515472e-8ae1-4862-bff6-e6a3ee49b74d
+syncedAt: 2026-12-04T12:19:02.620Z
+trigger: WEBHOOK
+enrolls: mctb-sequence (fcfd5be2-2ea7-4af7-ab63-022f061dd36a) via triggerAutomation node

@@ -1,0 +1,325 @@
+{
+  "id": "fcfd5be2-2ea7-4af7-ab63-022f061dd36a",
+  "name": "MCTB Sequence",
+  "description": null,
+  "status": "ACTIVE",
+  "flow": {
+    "edges": [
+      {
+        "id": "e-trigger-1-if-mx7i2832-euo3",
+        "type": "step",
+        "source": "trigger-1",
+        "target": "if-mx7i2832-euo3",
+        "sourceHandle": null,
+        "targetHandle": "in"
+      },
+      {
+        "id": "e-if-mx7i2832-euo3-journey-mx7i33hc-0p6y",
+        "type": "step",
+        "source": "if-mx7i2832-euo3",
+        "target": "journey-mx7i33hc-0p6y",
+        "sourceHandle": "false",
+        "targetHandle": "in"
+      },
+      {
+        "id": "e-if-mx7i2832-euo3-send-mx7hpjc3-lt14-1796299148088",
+        "type": "step",
+        "source": "if-mx7i2832-euo3",
+        "target": "send-mx7hpjc3-lt14",
+        "sourceHandle": "true",
+        "targetHandle": "in"
+      },
+      {
+        "id": "e-send-mx7hpjc3-lt14-wait-mx7i57w5-jrzb",
+        "type": "step",
+        "source": "send-mx7hpjc3-lt14",
+        "target": "wait-mx7i57w5-jrzb",
+        "sourceHandle": null,
+        "targetHandle": "in"
+      },
+      {
+        "id": "e-wait-mx7i57w5-jrzb-if-mx7i62cc-h1si",
+        "type": "step",
+        "source": "wait-mx7i57w5-jrzb",
+        "target": "if-mx7i62cc-h1si",
+        "sourceHandle": null,
+        "targetHandle": "in"
+      },
+      {
+        "id": "e-if-mx7i62cc-h1si-customer-replied-mx7i7fmh-nxq9",
+        "type": "step",
+        "source": "if-mx7i62cc-h1si",
+        "target": "customer-replied-mx7i7fmh-nxq9",
+        "sourceHandle": "true",
+        "targetHandle": "in"
+      },
+      {
+        "id": "e-if-mx7i62cc-h1si-journey-mx7i33hc-0p6y-1796299322474",
+        "type": "step",
+        "source": "if-mx7i62cc-h1si",
+        "target": "journey-mx7i33hc-0p6y",
+        "sourceHandle": "false",
+        "targetHandle": "in"
+      },
+      {
+        "id": "e-customer-replied-mx7i7fmh-nxq9-journey-mx7i91tg-xu17-1796299393747",
+        "type": "step",
+        "source": "customer-replied-mx7i7fmh-nxq9",
+        "target": "journey-mx7i91tg-xu17",
+        "sourceHandle": "true",
+        "targetHandle": "in"
+      },
+      {
+        "id": "e-customer-replied-mx7i7fmh-nxq9-sendMessage-mx7ia5bh-q4d8-1796299474115",
+        "type": "step",
+        "source": "customer-replied-mx7i7fmh-nxq9",
+        "target": "sendMessage-mx7ia5bh-q4d8",
+        "sourceHandle": "false",
+        "targetHandle": "in"
+      },
+      {
+        "id": "e-sendMessage-mx7ia5bh-q4d8-wait-mx7iq6os-8uch-1796300149574",
+        "type": "step",
+        "source": "sendMessage-mx7ia5bh-q4d8",
+        "target": "wait-mx7iq6os-8uch",
+        "sourceHandle": "out",
+        "targetHandle": "in"
+      },
+      {
+        "id": "e-wait-mx7iq6os-8uch-if-mx8y0ugx-f6p0-1796386316597",
+        "type": "step",
+        "source": "wait-mx7iq6os-8uch",
+        "target": "if-mx8y0ugx-f6p0",
+        "sourceHandle": "out",
+        "targetHandle": "in"
+      },
+      {
+        "id": "e-if-mx8y0ugx-f6p0-journey-mx7i33hc-0p6y-1796386325429",
+        "type": "step",
+        "source": "if-mx8y0ugx-f6p0",
+        "target": "journey-mx7i33hc-0p6y",
+        "sourceHandle": "false",
+        "targetHandle": "in"
+      },
+      {
+        "id": "e-sendMessage-mx8y1fm3-o4c3-journey-mx8y2udq-fap8",
+        "type": "step",
+        "source": "sendMessage-mx8y1fm3-o4c3",
+        "target": "journey-mx8y2udq-fap8",
+        "sourceHandle": null,
+        "targetHandle": "in"
+      },
+      {
+        "id": "e-if-mx8y0ugx-f6p0-customerReplied-mx8y4dw0-ffqw-1796386497183",
+        "type": "step",
+        "source": "if-mx8y0ugx-f6p0",
+        "target": "customerReplied-mx8y4dw0-ffqw",
+        "sourceHandle": "true",
+        "targetHandle": "in"
+      },
+      {
+        "id": "e-customerReplied-mx8y4dw0-ffqw-journey-mx7i91tg-xu17-1796386503917",
+        "type": "step",
+        "source": "customerReplied-mx8y4dw0-ffqw",
+        "target": "journey-mx7i91tg-xu17",
+        "sourceHandle": "true",
+        "targetHandle": "in"
+      },
+      {
+        "id": "e-customerReplied-mx8y4dw0-ffqw-sendMessage-mx8y1fm3-o4c3-1796386508403",
+        "type": "step",
+        "source": "customerReplied-mx8y4dw0-ffqw",
+        "target": "sendMessage-mx8y1fm3-o4c3",
+        "sourceHandle": "false",
+        "targetHandle": "in"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "trigger-1",
+        "name": "Trigger",
+        "type": "trigger",
+        "label": "Lead enrolled",
+        "position": {
+          "x": 10.008355848635404,
+          "y": -96.74743987014222
+        },
+        "triggerType": "LEAD_ENROLLED"
+      },
+      {
+        "id": "send-mx7hpjc3-lt14",
+        "name": "MSG_1",
+        "text": "Just checking in — are you still looking for help with your plumbing issue? Reply here and let us know what's happening.",
+        "type": "sendMessage",
+        "channel": "SMS",
+        "position": {
+          "x": -150.09326967079596,
+          "y": 455.4920043138622
+        }
+      },
+      {
+        "id": "if-mx7i2832-euo3",
+        "name": "IF_1",
+        "type": "if",
+        "match": "all",
+        "position": {
+          "x": -0.39707214198622864,
+          "y": 176.8520129452442
+        },
+        "conditions": [
+          {
+            "id": "cond-mx7i2en3-zdjc",
+            "kind": "tag",
+            "tagId": "bdb4fa00-9953-4c76-a81c-4d5357be5fdc",
+            "tagName": "mctb-contacted",
+            "operator": "not_contain"
+          }
+        ]
+      },
+      {
+        "id": "journey-mx7i33hc-0p6y",
+        "name": "Journey",
+        "text": "MCTB Sequence Terminated\nReason: Lead Already Contacted\nTag: mctb-contacted",
+        "type": "journey",
+        "position": {
+          "x": 800.3006371786583,
+          "y": 872.7946538387428
+        }
+      },
+      {
+        "id": "wait-mx7i57w5-jrzb",
+        "name": "Wait",
+        "type": "wait",
+        "untilAt": "",
+        "position": {
+          "x": -150.09326967079596,
+          "y": 753.5267168243827
+        },
+        "waitMode": "DURATION",
+        "delayUnit": "MINUTES",
+        "delayAmount": 30,
+        "untilOffsetDirection": "BEFORE"
+      },
+      {
+        "id": "if-mx7i62cc-h1si",
+        "name": "IF_2",
+        "type": "if",
+        "match": "all",
+        "position": {
+          "x": -159.62300107846556,
+          "y": 1015.0307922721698
+        },
+        "conditions": [
+          {
+            "id": "cond-mx7i6n2s-uohm",
+            "kind": "tag",
+            "tagId": "bdb4fa00-9953-4c76-a81c-4d5357be5fdc",
+            "tagName": "mctb-contacted",
+            "operator": "not_contain"
+          }
+        ]
+      },
+      {
+        "id": "customer-replied-mx7i7fmh-nxq9",
+        "name": "Customer replied",
+        "type": "customerReplied",
+        "position": {
+          "x": -214.41895667256568,
+          "y": 1245.563240645031
+        },
+        "customerRepliedFilters": []
+      },
+      {
+        "id": "journey-mx7i91tg-xu17",
+        "name": "Customer replied Journey",
+        "text": "MCTB Sequence Terminated\nReason: Lead Already Contacted\nTag: mctb-contacted",
+        "type": "journey",
+        "position": {
+          "x": -974.6064350924024,
+          "y": 1665.2913882853195
+        }
+      },
+      {
+        "id": "sendMessage-mx7ia5bh-q4d8",
+        "name": "MSG_2",
+        "text": "Hi! We missed you yesterday. If you still need a plumber, just reply to this message and we'll help you arrange a visit.",
+        "type": "sendMessage",
+        "channel": "SMS",
+        "position": {
+          "x": 10.366778163086792,
+          "y": 1526.6579297044816
+        }
+      },
+      {
+        "id": "wait-mx7iq6os-8uch",
+        "name": "Wait_2",
+        "type": "wait",
+        "untilAt": "{{date(automation.enrollmentStartedAt, 'yyyy-MM-dd')}}",
+        "position": {
+          "x": 10.639241439666904,
+          "y": 1806.6474147381027
+        },
+        "waitMode": "UNTIL_SPECIFIC",
+        "delayUnit": "DAYS",
+        "delayAmount": 0,
+        "untilSpecificTime": "09:00",
+        "untilOffsetDirection": "BEFORE",
+        "untilSpecificTimezone": "Asia/Calcutta"
+      },
+      {
+        "id": "if-mx8y0ugx-f6p0",
+        "name": "IF_3",
+        "type": "if",
+        "match": "all",
+        "position": {
+          "x": 1.707782515250898,
+          "y": 2097.6988721185076
+        },
+        "conditions": [
+          {
+            "id": "cond-mx8y0ugx-4z0z",
+            "kind": "tag",
+            "tagId": "bdb4fa00-9953-4c76-a81c-4d5357be5fdc",
+            "tagName": "mctb-contacted",
+            "operator": "not_contain"
+          }
+        ]
+      },
+      {
+        "id": "sendMessage-mx8y1fm3-o4c3",
+        "name": "MSG_3",
+        "text": "Hi! We missed you yesterday. If you still need a plumber, just reply to this message and we'll help you arrange a visit.",
+        "type": "sendMessage",
+        "channel": "SMS",
+        "position": {
+          "x": 5.777538206765854,
+          "y": 2687.5164434477488
+        }
+      },
+      {
+        "id": "journey-mx8y2udq-fap8",
+        "name": "MCTB Sequence Completed",
+        "text": "MCTB Sequence Completed",
+        "type": "journey",
+        "position": {
+          "x": 5.777538206765797,
+          "y": 2953.0063842020904
+        }
+      },
+      {
+        "id": "customerReplied-mx8y4dw0-ffqw",
+        "name": "Customer replied_2",
+        "type": "customerReplied",
+        "position": {
+          "x": -236.29813689716391,
+          "y": 2392.5721659955325
+        },
+        "customerRepliedFilters": []
+      }
+    ],
+    "version": 2,
+    "entryNodeId": "trigger-1"
+  },
+  "primaryAgentId": "b73f85f7-174e-44e1-9ad5-9b0e5f15e9bf",
+  "webhookPath": "/api/webhook/automation/fcfd5be2-2ea7-4af7-ab63-022f061dd36a"
+}

@@ -1,0 +1,10 @@
+id: fcfd5be2-2ea7-4af7-ab63-022f061dd36a
+slug: mctb-sequence
+name: MCTB Sequence
+status: ACTIVE
+primaryAgentId: b73f85f7-174e-44e1-9ad5-9b0e5f15e9bf
+description: 
+webhookPath: /api/webhook/automation/fcfd5be2-2ea7-4af7-ab63-022f061dd36a
+syncedAt: 2026-12-04T12:15:20.425Z
+trigger: LEAD_ENROLLED
+enrolledBy: miss-call-text-back triggerAutomation; manual enroll

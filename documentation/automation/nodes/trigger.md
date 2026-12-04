@@ -8,7 +8,7 @@
 |-------|----------|-------|
 | `id` | Yes | |
 | `type` | `"trigger"` | |
-| `triggerType` | Yes | `LEAD_ENROLLED` (default) or `WEBHOOK` |
+| `triggerType` | Yes | `LEAD_ENROLLED` (default), `WEBHOOK`, or `CUSTOMER_REPLIED` |
 | `name` | Recommended | Default display name |
 | `label` | Optional | Shown in builder |
 | `responseMode` | WEBHOOK only | `IMMEDIATELY` or `RESPOND_TO_WEBHOOK` |
@@ -21,6 +21,14 @@ Enrollment via:
 - `recallsync automation trigger`
 - Dashboard enroll
 - Upstream rules (forms, campaigns, other automations)
+
+## `CUSTOMER_REPLIED`
+
+See [../triggers/customer-replied.md](../triggers/customer-replied.md).
+
+**Current shape:** `customerRepliedFilters[]` — AND rows of type `tag` (operator `contain` | `not_contain`, `tagId`, optional `tagName`) or `replyChannel` (`channels[]`). Empty list = any inbound reply enrolls.
+
+**Legacy** (`replyChannels`, `tagMatch`, `tagIds` on the trigger node) is migrated to filter rows on load in the dashboard; prefer `customerRepliedFilters` in new JSON.
 
 ## `WEBHOOK`
 

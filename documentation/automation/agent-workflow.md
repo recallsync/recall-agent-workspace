@@ -54,6 +54,7 @@ Before adding nodes, confirm:
 | `notification` | Email delivery path / Twilio for SMS |
 | `opportunity` | Valid `pipelineId` / `stageId` from [pipeline docs](../pipeline/pipelines-and-stages.md) |
 | `triggerAutomation` | Target automation id; respect max chain depth (3) |
+| `stopAutomations` | Other automation ids from `automation list` (same business); at least one |
 | `meeting` | Usually webhook payload from scheduling tool |
 
 ---

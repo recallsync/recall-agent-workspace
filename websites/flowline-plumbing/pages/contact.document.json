@@ -12,20 +12,20 @@
       {
         "id": "sec-c-hero",
         "type": "section",
-        "className": "relative min-h-[48vh] flex items-end",
+        "className": "relative min-h-[48vh] flex items-center justify-center text-center",
         "bgImageUrl": "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1400&q=80",
         "bgOverlayClassName": "bg-gradient-to-t from-black/75 via-black/30 to-black/10",
-        "containerClassName": "relative z-10 mx-auto w-full max-w-[1280px] px-5 lg:px-8 pb-14 pt-24",
+        "containerClassName": "relative z-10 mx-auto w-full max-w-[1280px] px-5 lg:px-8 py-20 text-center",
         "rows": [
           {
             "id": "row-c-hero",
             "type": "row",
-            "className": "max-w-2xl",
+            "className": "max-w-2xl mx-auto w-full text-center",
             "columns": [
               {
                 "id": "col-c-hero",
                 "type": "column",
-                "className": "",
+                "className": "mx-auto flex flex-col items-center text-center",
                 "elements": [
                   {
                     "id": "el-c-k",
@@ -44,7 +44,45 @@
                     }
                   }
                 ],
-                "rows": []
+                "rows": [
+                  {
+                    "id": "row-c-hero-map",
+                    "type": "row",
+                    "className": "mt-6 flex flex-wrap items-center justify-center gap-2",
+                    "layoutMode": "flex",
+                    "columns": [
+                      {
+                        "id": "col-c-map-icon",
+                        "type": "column",
+                        "className": "shrink-0",
+                        "elements": [
+                          {
+                            "id": "el-c-hero-map-icon",
+                            "type": "icon",
+                            "name": "MapPin",
+                            "className": "h-5 w-5 text-white"
+                          }
+                        ],
+                        "rows": []
+                      },
+                      {
+                        "id": "col-c-map-btn",
+                        "type": "column",
+                        "className": "",
+                        "elements": [
+                          {
+                            "id": "el-c-hero-map",
+                            "type": "button",
+                            "label": "Open map",
+                            "href": "https://www.google.com/maps/search/?api=1&query=South+Congress+Avenue,+Austin,+TX+78704",
+                            "className": "inline-flex items-center gap-2 font-sans text-[14px] font-semibold text-white underline-offset-4 hover:underline"
+                          }
+                        ],
+                        "rows": []
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           }
@@ -54,7 +92,7 @@
         "id": "sec-c-body",
         "type": "section",
         "className": "bg-[#F3EEE6]",
-        "containerClassName": "relative z-10 mx-auto max-w-[880px] px-5 lg:px-8 -mt-10 pb-24",
+        "containerClassName": "relative z-10 mx-auto max-w-[880px] px-5 lg:px-8 mt-24 pb-24",
         "rows": [
           {
             "id": "row-c-form",
@@ -74,13 +112,118 @@
                     "subheadline": "",
                     "submitLabel": "Send message",
                     "successMessage": "Thanks — we’ll be in touch shortly.",
-                    "formClassName": "space-y-4",
+                    "className": "",
+                    "headlineClassName": "",
+                    "subheadlineClassName": "",
                     "labelClassName": "font-sans text-[12px] font-medium uppercase tracking-[0.14em] text-[#3D4450]",
                     "inputClassName": "w-full rounded-2xl border border-[#E4DDD0] bg-white px-4 py-3.5 font-sans",
-                    "submitClassName": "w-full mt-2 rounded-full bg-[#2563EB] py-4 font-sans text-[14px] font-semibold text-white hover:bg-[#1D4ED8]"
+                    "submitClassName": "w-full mt-2 rounded-full bg-[#2563EB] py-4 font-sans text-[14px] font-semibold text-white hover:bg-[#1D4ED8]",
+                    "successClassName": "",
+                    "errorClassName": "",
+                    "formClassName": "space-y-4"
                   }
                 ],
                 "rows": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sec-c-map",
+        "type": "section",
+        "anchorId": "map",
+        "className": "bg-[#EBE4D8]",
+        "containerClassName": "relative z-10 mx-auto max-w-[1280px] px-5 lg:px-8 pt-8 pb-24",
+        "rows": [
+          {
+            "id": "row-c-map-h",
+            "type": "row",
+            "className": "max-w-2xl mx-auto text-center mb-10",
+            "columns": [
+              {
+                "id": "col-c-map-h",
+                "type": "column",
+                "className": "",
+                "elements": [
+                  {
+                    "id": "el-c-map-k",
+                    "type": "paragraph",
+                    "text": "Visit",
+                    "className": "font-sans text-[11px] uppercase tracking-[0.24em] text-[#2563EB] mb-3"
+                  },
+                  {
+                    "id": "el-c-map-h",
+                    "type": "heading",
+                    "tag": "h2",
+                    "text": "Our Austin service area.",
+                    "className": "text-3xl md:text-4xl font-medium text-[#14181F]",
+                    "style": {
+                      "fontFamily": "Cormorant Garamond, Georgia, serif"
+                    }
+                  }
+                ],
+                "rows": []
+              }
+            ]
+          },
+          {
+            "id": "row-c-map",
+            "type": "row",
+            "className": "max-w-[880px] mx-auto",
+            "columns": [
+              {
+                "id": "col-c-map",
+                "type": "column",
+                "className": "rounded-[28px] overflow-hidden shadow-[0_40px_80px_rgba(14,35,64,0.12)] ring-1 ring-[#E4DDD0]",
+                "elements": [
+                  {
+                    "id": "el-c-map-embed",
+                    "type": "map",
+                    "query": "South Congress Avenue, Austin, TX 78704",
+                    "title": "Flowline Plumbing — Austin",
+                    "className": "w-full min-h-[380px] border-0"
+                  }
+                ],
+                "rows": [
+                  {
+                    "id": "row-c-map-link",
+                    "type": "row",
+                    "className": "flex items-center justify-center gap-2 bg-[#FFFcf7] py-4",
+                    "layoutMode": "flex",
+                    "columns": [
+                      {
+                        "id": "col-c-map-foot-icon",
+                        "type": "column",
+                        "className": "shrink-0",
+                        "elements": [
+                          {
+                            "id": "el-c-map-pin",
+                            "type": "icon",
+                            "name": "MapPin",
+                            "className": "h-5 w-5 text-[#2563EB]"
+                          }
+                        ],
+                        "rows": []
+                      },
+                      {
+                        "id": "col-c-map-foot-btn",
+                        "type": "column",
+                        "className": "",
+                        "elements": [
+                          {
+                            "id": "el-c-map-open",
+                            "type": "button",
+                            "label": "Open in Google Maps",
+                            "href": "https://www.google.com/maps/search/?api=1&query=South+Congress+Avenue,+Austin,+TX+78704",
+                            "className": "inline-flex items-center gap-2 font-sans text-[14px] font-semibold text-[#2563EB] hover:text-[#1D4ED8] transition-colors"
+                          }
+                        ],
+                        "rows": []
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           }

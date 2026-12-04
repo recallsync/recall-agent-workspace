@@ -19,6 +19,7 @@
 - Every **`edges[]`** `source` and `target` must reference existing node ids.
 - Each node has unique `id` (string, 1–120 chars).
 - Node payloads must match the schema for their `type` — see [nodes/](./nodes/README.md).
+- **Duplicate step names:** effective display names (trim, case-insensitive) must be unique to activate or to save while `ACTIVE`. Draft saves may warn only — see [expressions.md](./expressions.md).
 - Optional **`position`** `{ "x": number, "y": number }` on each node — dashboard canvas only; safe to set via CLI. Use [canvas-layout.md](./canvas-layout.md) for workspace spacing rules (`Y_STEP` 300, IF branches ±`BRANCH_X`).
 
 ### Edges

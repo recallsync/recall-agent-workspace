@@ -1,6 +1,6 @@
 # Node: `if`
 
-**Role:** Branch on one to ten conditions (lead fields, trigger payload, prior node output).
+**Role:** Branch on one to ten conditions (expressions, trigger payload, prior node output, or **lead tags**).
 
 ## Fields
 
@@ -9,17 +9,32 @@
 | `match` | `all` (AND) or `any` (OR) |
 | `conditions` | 1–10 condition objects |
 
-### Condition object
+Each condition has `kind`: **`expression`** (default if omitted in legacy JSON) or **`tag`**.
+
+### Expression condition (`kind: "expression"`)
 
 | Field | Notes |
 |-------|-------|
 | `id` | Unique string in this node |
 | `left` | Expression/path, e.g. `{{lead.email}}` or `{{Trigger.item.json.payload.zip}}` |
-| `operator` | See operators |
+| `operator` | See operators below |
 | `right` | Comparison value (omit for `exists` / `not_exists`) |
 | `rightType` | `string` (default), `number`, `boolean`, `expression` |
 
-### Operators
+### Tag condition (`kind: "tag"`)
+
+Evaluated at step run time against the enrolled lead’s **current tag ids** (not a snapshot from enrollment).
+
+| Field | Notes |
+|-------|-------|
+| `id` | Unique string |
+| `operator` | `contain` or `not_contain` |
+| `tagId` | Lead tag id (required to publish) |
+| `tagName` | Optional display label in builder / exports |
+
+Builder: **Add** → **Expression** or **Tag** (searchable tag picker + create tag, same pattern as Customer replied filters).
+
+### Expression operators
 
 | `operator` | Meaning | Needs `right` |
 |------------|---------|----------------|
@@ -31,36 +46,64 @@
 
 ## Canvas
 
-On the builder, place the **`if` on the main spine** (`x = 0` in this workspace), **true** branch to the **left**, **false** to the **right**, both one `Y_STEP` below the IF. Details: [../canvas-layout.md](../canvas-layout.md).
+Place **`if` on the main spine** (`x = 0`), **true** left, **false** right. See [../canvas-layout.md](../canvas-layout.md).
 
 ## Edges
-
-Two outbound edges from this node:
 
 | `sourceHandle` | Branch |
 |----------------|--------|
 | `true` | Conditions matched |
 | `false` | Else |
 
+## Examples
+
+**Expression:**
+
 ```json
-{ "id": "e-true", "source": "if-1", "target": "send-yes", "sourceHandle": "true" },
-{ "id": "e-false", "source": "if-1", "target": "send-no", "sourceHandle": "false" }
+{
+  "id": "c1",
+  "kind": "expression",
+  "left": "{{lead.phone}}",
+  "operator": "exists",
+  "rightType": "string"
+}
 ```
 
-## Example
+**Tag:**
+
+```json
+{
+  "id": "c2",
+  "kind": "tag",
+  "operator": "contain",
+  "tagId": "clx…",
+  "tagName": "mctb-contacted"
+}
+```
+
+**Mixed AND:**
 
 ```json
 {
   "id": "if-1",
   "type": "if",
-  "name": "Has phone",
+  "name": "Qualified",
   "match": "all",
   "conditions": [
     {
       "id": "c1",
-      "left": "{{lead.phone}}",
-      "operator": "exists",
+      "kind": "expression",
+      "left": "{{Trigger.item.json.reply.channel}}",
+      "operator": "eq",
+      "right": "SMS",
       "rightType": "string"
+    },
+    {
+      "id": "c2",
+      "kind": "tag",
+      "operator": "not_contain",
+      "tagId": "…",
+      "tagName": "opted-out"
     }
   ]
 }
@@ -68,8 +111,4 @@ Two outbound edges from this node:
 
 ## Dependencies
 
-Operands must resolve at runtime. Empty `left` fails the condition.
-
-## Plumbing demo
-
-Branch on ZIP from webhook (`Trigger.item.json.payload.zip`) or tag presence after a **tags** step.
+Expression operands must resolve at runtime. Tag conditions need a selected `tagId`. Empty expression `left` fails validation.

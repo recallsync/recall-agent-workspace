@@ -1,0 +1,10 @@
+id: 706b29e0-3b06-427f-a514-25a5a54fd108
+slug: customer-replied-mctb
+name: Customer Replied to MCTB
+status: ACTIVE
+primaryAgentId: b73f85f7-174e-44e1-9ad5-9b0e5f15e9bf
+description: Customer Replied to the Miss Call Text Back Sequence
+webhookPath: /api/webhook/automation/706b29e0-3b06-427f-a514-25a5a54fd108
+syncedAt: 2026-12-04T12:55:05.397Z
+trigger: CUSTOMER_REPLIED
+relatedSequence: mctb-sequence (fcfd5be2-2ea7-4af7-ab63-022f061dd36a)

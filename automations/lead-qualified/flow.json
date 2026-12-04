@@ -4,8 +4,72 @@
   "description": "Website chat qualified handoff: update lead, move opportunity to Qualified, Slack #leads, ops email.",
   "status": "ACTIVE",
   "flow": {
-    "version": 2,
-    "entryNodeId": "trigger-qualified",
+    "edges": [
+      {
+        "id": "e1",
+        "type": "step",
+        "source": "trigger-qualified",
+        "target": "update-lead-1",
+        "sourceHandle": null,
+        "targetHandle": "in"
+      },
+      {
+        "id": "e2",
+        "type": "step",
+        "source": "update-lead-1",
+        "target": "opp-qualified",
+        "sourceHandle": null,
+        "targetHandle": "in"
+      },
+      {
+        "id": "e3",
+        "type": "step",
+        "source": "opp-qualified",
+        "target": "journey-1",
+        "sourceHandle": null,
+        "targetHandle": "in"
+      },
+      {
+        "id": "e4",
+        "type": "step",
+        "source": "journey-1",
+        "target": "email-1",
+        "sourceHandle": null,
+        "targetHandle": "in"
+      },
+      {
+        "id": "e-email-1-slack-mx67ifiv-t97a",
+        "type": "step",
+        "source": "email-1",
+        "target": "slack-mx67ifiv-t97a",
+        "sourceHandle": null,
+        "targetHandle": "in"
+      },
+      {
+        "id": "e-slack-mx67ifiv-t97a-if-mx67pjxl-edw3",
+        "type": "step",
+        "source": "slack-mx67ifiv-t97a",
+        "target": "if-mx67pjxl-edw3",
+        "sourceHandle": null,
+        "targetHandle": "in"
+      },
+      {
+        "id": "e-if-mx67pjxl-edw3-tags-mx67r49e-lerh",
+        "type": "step",
+        "source": "if-mx67pjxl-edw3",
+        "target": "tags-mx67r49e-lerh",
+        "sourceHandle": "true",
+        "targetHandle": "in"
+      },
+      {
+        "id": "e-if-mx67pjxl-edw3-tags-mx67r7j2-zps0-1796221257130",
+        "type": "step",
+        "source": "if-mx67pjxl-edw3",
+        "target": "tags-mx67r7j2-zps0",
+        "sourceHandle": "false",
+        "targetHandle": "in"
+      }
+    ],
     "nodes": [
       {
         "id": "trigger-qualified",
@@ -153,72 +217,8 @@
         "tagNames": "not-78704"
       }
     ],
-    "edges": [
-      {
-        "id": "e1",
-        "type": "step",
-        "source": "trigger-qualified",
-        "target": "update-lead-1",
-        "sourceHandle": null,
-        "targetHandle": "in"
-      },
-      {
-        "id": "e2",
-        "type": "step",
-        "source": "update-lead-1",
-        "target": "opp-qualified",
-        "sourceHandle": null,
-        "targetHandle": "in"
-      },
-      {
-        "id": "e3",
-        "type": "step",
-        "source": "opp-qualified",
-        "target": "journey-1",
-        "sourceHandle": null,
-        "targetHandle": "in"
-      },
-      {
-        "id": "e4",
-        "type": "step",
-        "source": "journey-1",
-        "target": "email-1",
-        "sourceHandle": null,
-        "targetHandle": "in"
-      },
-      {
-        "id": "e-email-1-slack-mx67ifiv-t97a",
-        "type": "step",
-        "source": "email-1",
-        "target": "slack-mx67ifiv-t97a",
-        "sourceHandle": null,
-        "targetHandle": "in"
-      },
-      {
-        "id": "e-slack-mx67ifiv-t97a-if-mx67pjxl-edw3",
-        "type": "step",
-        "source": "slack-mx67ifiv-t97a",
-        "target": "if-mx67pjxl-edw3",
-        "sourceHandle": null,
-        "targetHandle": "in"
-      },
-      {
-        "id": "e-if-mx67pjxl-edw3-tags-mx67r49e-lerh",
-        "type": "step",
-        "source": "if-mx67pjxl-edw3",
-        "target": "tags-mx67r49e-lerh",
-        "sourceHandle": "true",
-        "targetHandle": "in"
-      },
-      {
-        "id": "e-if-mx67pjxl-edw3-tags-mx67r7j2-zps0-1796221257130",
-        "type": "step",
-        "source": "if-mx67pjxl-edw3",
-        "target": "tags-mx67r7j2-zps0",
-        "sourceHandle": "false",
-        "targetHandle": "in"
-      }
-    ]
+    "version": 2,
+    "entryNodeId": "trigger-qualified"
   },
   "primaryAgentId": "b73f85f7-174e-44e1-9ad5-9b0e5f15e9bf",
   "webhookPath": "/api/webhook/automation/4a572631-e926-4ec8-b883-e0bb562d2014"

@@ -4,11 +4,12 @@ Each **`flow.nodes[]`** entry has a `type` field. Fields below are the CLI/runti
 
 | `type` | Doc | Summary |
 |--------|-----|---------|
-| `trigger` | [trigger.md](./trigger.md) | Entry — `LEAD_ENROLLED` or `WEBHOOK` |
-| `wait` | [wait.md](./wait.md) | Delay or wait-until time |
+| `trigger` | [trigger.md](./trigger.md) | Entry — `LEAD_ENROLLED`, `WEBHOOK`, or `CUSTOMER_REPLIED` |
+| `wait` | [wait.md](./wait.md) | Duration, wait-until expression, or fixed local date/time (`UNTIL_SPECIFIC`) |
 | `sendMessage` | [send-message.md](./send-message.md) | Agent-channel outbound (SMS, email, chat, …) |
 | `respondToWebhook` | [respond-to-webhook.md](./respond-to-webhook.md) | HTTP response for WEBHOOK trigger |
 | `if` | [if.md](./if.md) | Branch on conditions (`true` / `false` edges) |
+| `customerReplied` | [customer-replied.md](./customer-replied.md) | Branch on inbound since enrollment (`true` / `false`) |
 | `slackMessage` | [slack-message.md](./slack-message.md) | Slack channel post |
 | `opportunity` | [opportunity.md](./opportunity.md) | Create/update deal on pipeline stage |
 | `tags` | [tags.md](./tags.md) | Add/remove lead tags |
@@ -22,6 +23,7 @@ Each **`flow.nodes[]`** entry has a `type` field. Fields below are the CLI/runti
 | `getReview` | [get-review.md](./get-review.md) | Fetch review record |
 | `notification` | [notification.md](./notification.md) | Operational email/SMS/WhatsApp |
 | `triggerAutomation` | [trigger-automation.md](./trigger-automation.md) | Enroll same lead in another automation |
+| `stopAutomations` | [stop-automations.md](./stop-automations.md) | Cancel this lead’s active/waiting runs in other automations |
 
 ## Shared fields
 
